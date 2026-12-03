@@ -608,7 +608,8 @@ function localProjectsById(ids){return ids.map(id=>localPortfolioProjects.find(p
 function LocalLandingWork({ids}) {
   const h=g.createElement,items=localProjectsById(ids);
   const link=project=>{const href=project.siteUrl||project.href;if(project.type==='coming-soon'||!href)return h('span',{className:'studio-work-soon'},project.type==='nda'?'NDA protected':'Coming soon');
-    return /^https?:/.test(href)?h('a',{href,target:'_blank',rel:'noopener noreferrer',className:'studio-text-link','aria-label':'Visit '+project.client+' — opens in a new tab'},'Visit website',h(LocalUiIcon,{name:'arrow-up-right'})):h(ve,{to:href,className:'studio-text-link','aria-label':'View '+project.client+' project'},project.type==='case-study'?'View case study':'View project',h(LocalUiIcon,{name:'arrow-up-right'}));};
+    const external=/^https?:/.test(href),label=external?(project.actionLabel||'Visit website'):(project.type==='case-study'?'View case study':'View project');
+    return external?h('a',{href,target:'_blank',rel:'noopener noreferrer',className:'studio-text-link','aria-label':label+' — '+project.client+' — opens in a new tab'},label,h(LocalUiIcon,{name:'arrow-up-right'})):h(ve,{to:href,className:'studio-text-link','aria-label':'View '+project.client+' project'},label,h(LocalUiIcon,{name:'arrow-up-right'}));};
   return h('div',{className:'studio-work-grid'},...items.map(project=>h('article',{className:'studio-work-card',key:project.id},
     project.image&&h('div',{className:'studio-work-media'},h('img',{src:project.image,alt:project.client+' project preview',loading:'lazy',decoding:'async'})),
     h('div',{className:'studio-work-body'},h('p',{className:'studio-work-client'},project.client),h('h3',null,project.title),h('p',null,project.cardDescription||project.description),link(project)))));
@@ -622,8 +623,9 @@ function LocalLandingStack({ids}) {
 function LocalProjectLink({project}) {
   // Prefer the on-site case study; fall back to the live site.
   const h=g.createElement,href=project.href?.startsWith('/')?project.href:(project.siteUrl||project.href);
-  if(project.type==='coming-soon'||!href)return h('span',null,project.client);
-  return /^https?:/.test(href)?h('a',{href,target:'_blank',rel:'noopener noreferrer','aria-label':project.client+' — opens in a new tab'},project.client):h(ve,{to:href.replace(/\/?$/,'/')},project.client);
+  const label=project.client+(/\bin progress\b/i.test(project.status||'')?' (in progress)':'');
+  if(project.type==='coming-soon'||!href)return h('span',null,label);
+  return /^https?:/.test(href)?h('a',{href,target:'_blank',rel:'noopener noreferrer','aria-label':label+' — opens in a new tab'},label):h(ve,{to:href.replace(/\/?$/,'/')},label);
 }
 function LocalIndustriesSection() {
   const h=g.createElement,group=localSiteContent.industries;

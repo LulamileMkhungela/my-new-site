@@ -119,7 +119,8 @@ function LocalServicesPage() {
   const at=id=>sections.findIndex(section=>section.id===id),num=id=>String(at(id)+1).padStart(2,'0');
   const pager=id=>h(LocalStudioPager,{sections,current:at(id),next:sections[at(id)+1]?.id});
   const projectLink=project=>{const href=project.siteUrl||project.href;if(project.type==='coming-soon'||!href)return h('span',{className:'studio-work-soon'},project.type==='nda'?'NDA protected':'Coming soon');
-    return /^https?:/.test(href)?h('a',{href,target:'_blank',rel:'noopener noreferrer',className:'studio-text-link','aria-label':'Open '+project.client+' — opens in a new tab'},'Open project',h(LocalUiIcon,{name:'arrow-up-right'})):h(ve,{to:href,className:'studio-text-link','aria-label':'View '+project.client+' case study'},project.type==='case-study'?'View case study':'View project',h(LocalUiIcon,{name:'arrow-up-right'}));};
+    const external=/^https?:/.test(href),label=external?(project.actionLabel||'Open project'):(project.type==='case-study'?'View case study':'View project');
+    return external?h('a',{href,target:'_blank',rel:'noopener noreferrer',className:'studio-text-link','aria-label':label+' — '+project.client+' — opens in a new tab'},label,h(LocalUiIcon,{name:'arrow-up-right'})):h(ve,{to:href,className:'studio-text-link','aria-label':'View '+project.client+' case study'},label,h(LocalUiIcon,{name:'arrow-up-right'}));};
   const posts=localPostsFor(service.slug);
   const faq=localServiceFaq(service,pricePackage);
   // Client words are quoted verbatim with their attribution; only notes that
