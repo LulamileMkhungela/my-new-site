@@ -179,7 +179,7 @@ function LocalSectionRail() {
  * stacked absolutely and cycled purely by CSS keyframes so the swipe is smooth. */
 function LocalLogoAnim() {
   const h=g.createElement;
-  const taglines=['Design & build studio','Product design partner','UI/UX & frontend studio','South African digital craft'];
+  const taglines=['Websites, ordering & business systems','Product design partner','UI/UX & frontend studio','South African digital craft'];
   return h('span',{className:'logo-anim-wrap'},
     h(ve,{to:'/',className:'rhino-wordmark','aria-label':'LulaZel — Home'},h('img',{src:'/assets/img/logo.svg?v=abstract-1',alt:'LulaZel',width:248,height:80,fetchPriority:'high'})),
     h('span',{className:'logo-anim-tag','aria-live':'polite'},...taglines.map((tag,index)=>h('span',{key:tag,className:'logo-anim-tag-item'+(index===0?' is-on':''),style:{animationDelay:(index*3.2)+'s'}},tag))));

@@ -60,7 +60,7 @@ chevron is flat/2D, with keyboard, click and mouse-hover access to Contact. Mobi
 navigation closes on selection, Escape, outside click and focus leaving it.
 
 - `/`: illustrated chapters 01–09, selected work, biography, original Process and
-  seven source-attributed testimonials (not Google reviews).
+  six source-attributed testimonials (not Google reviews).
 - `/services/`: three directory chapters with their own illustrations.
 - `/services/:slug/`: intro, practical features and project requirements.
 - `/product-design-strategy/`: the same three-chapter service structure.
@@ -501,8 +501,9 @@ Biography and attribution source checked on 2026-11-21:
   through iOCO, including Vodacom/Toyota engagements; FoodieZone, Nerdma,
   AddmoreDigital; and UI/UX plus Android work at Sesyme/SmartServe and mLab.
 - Recommendations: <https://github.com/LulamileMkhungela/portfolio.github.io/blob/main/js/testimonials-data.js>
-  (`TESTIMONIALS`). The seven messages, names, roles and companies are copied
-  from that source. Digital Academy notes carry programme context (2018–2019),
+  (`TESTIMONIALS`). Six messages, names, roles and companies are copied from
+  that source; the internship-recommendation note was removed from the
+  published set. Digital Academy notes carry programme context (2018–2019),
   not an invented recommendation date; other dates are omitted.
 
 The incorrect Gojo employment claim and unrelated testimonial attributions were

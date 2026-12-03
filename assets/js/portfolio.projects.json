@@ -131,7 +131,7 @@
     "id": "foodiezone",
     "client": "FoodieZone",
     "title": "From messages to a structured food order.",
-    "description": "An ordering PWA designed around a local kitchen, a clear menu and an easier path to reorder.",
+    "description": "Gave customers self-service ordering and one-tap reordering, with menu changes managed from the owner's phone.",
     "categories": [
       "website",
       "product-design"

@@ -1,6 +1,6 @@
 # LulaZel Digital Studio
 
-> Lulamile Mkhungela’s Johannesburg studio: websites, apps, systems, cloud and AI. MVP mockups within 24 hours. Websites from R8,500.
+> Lulamile Mkhungela’s Johannesburg studio: websites, apps, systems, cloud and AI. Clickable MVP mockups within 24 hours of your brief. Websites from R8,500.
 
 LulaZel Digital Studio (also written LulaZel, Lulazel, Lula Zel, LulaZel Studio, LulaZel Digital, Lulaz) is a digital studio based in Johannesburg, South Africa, working with businesses nationwide and remotely. It has been designing and building since 2019; Lulamile Mkhungela is its Strategist | Product Developer.
 
@@ -53,7 +53,7 @@ Prices exclude third-party costs such as hosting plans, domains, payment fees an
 
 ## Main pages
 
-- [LulaZel Digital Studio — Websites, Apps & AI, Johannesburg](https://www.lulazel.co.za/): Lulamile Mkhungela’s Johannesburg studio: websites, apps, systems, cloud and AI. MVP mockups within 24 hours. Websites from R8,500.
+- [LulaZel Digital Studio — Websites, Apps & AI, Johannesburg](https://www.lulazel.co.za/): Lulamile Mkhungela’s Johannesburg studio: websites, apps, systems, cloud and AI. Clickable MVP mockups within 24 hours of your brief. Websites from R8,500.
 - [About Lulamile Mkhungela](https://www.lulazel.co.za/about/): I’m Lulamile, a Johannesburg strategist and product developer. I design, build and run websites, apps, systems and AI, with Gurus on standby.
 - [Contact & Book a Meeting](https://www.lulazel.co.za/contact/): Talk to LulaZel about a website, store, app or system. Book a meeting, send an enquiry or get an instant estimate. Johannesburg and remote.
 - [Work](https://www.lulazel.co.za/portfolio/): Selected work by LulaZel Digital Studio: websites, apps, business systems, AI tools and product case studies for South African and international clients.
@@ -82,7 +82,7 @@ Prices exclude third-party costs such as hosting plans, domains, payment fees an
 - [Vibe Coding Explained: Benefits and Risks](https://www.lulazel.co.za/blog/vibe-coding/): Vibe coding is building software by describing it to an AI. Where it shines for prototypes — and the security and maintenance issues to fix before launch.
 - [Passkeys Explained: How Passwordless Sign-In Works](https://www.lulazel.co.za/blog/passkeys/): Passkeys replace passwords with a key on your device, unlocked by fingerprint, face or PIN. How they work, why they resist phishing and what businesses should know.
 - [Digital Twins Explained: Virtual Models at Work](https://www.lulazel.co.za/blog/digital-twins/): A digital twin is a live virtual model of a real asset or process. How they work and how mining, manufacturing, energy and healthcare use them.
-- [Restaurant Websites & Online Ordering in SA](https://www.lulazel.co.za/industries/restaurants/): Restaurant websites and online ordering for South African kitchens and takeaways. Real work: FoodieZone, Africa Cuisine, HeritageBites.
+- [Restaurant Websites & Online Ordering in SA](https://www.lulazel.co.za/industries/restaurants/): Restaurant websites and online ordering for South African kitchens and takeaways. Real work: FoodieZone and Africa Cuisine; HeritageBites in progress.
 - [Websites & Online Stores for Small Businesses](https://www.lulazel.co.za/industries/small-business/): Websites, WhatsApp storefronts, online stores and simple tools for South African small businesses. Websites from R8,500.
 - [Websites for Accountants & Professional Firms](https://www.lulazel.co.za/industries/professional-services/): Websites and client portals for accountants, consultants and law firms in South Africa — credible, clear and easy to update.
 - [Startup App & MVP Design in South Africa](https://www.lulazel.co.za/industries/startups/): Product strategy, UX/UI, MVPs and apps for South African founders, with Gurus on call for backend and AI. Apps from R25,000.
@@ -92,7 +92,7 @@ Prices exclude third-party costs such as hosting plans, domains, payment fees an
 
 - [Nerdma](https://www.lulazel.co.za/project/nerdma/): Website redesign and product dashboards that connect Nerdma’s governance, risk and sustainability offer.
 - [SnB](https://www.lulazel.co.za/project/snb/): Website design, responsive build and CMS handover for SnB Chartered Accountants & Auditors.
-- [FoodieZone](https://www.lulazel.co.za/project/foodiezone/): An ordering PWA designed around a local kitchen, a clear menu and an easier path to reorder.
+- [FoodieZone](https://www.lulazel.co.za/project/foodiezone/): Gave customers self-service ordering and one-tap reordering, with menu changes managed from the owner's phone.
 - [LulaFind](https://www.lulazel.co.za/project/lulafind/): Missing-person posters, sightings, danger alerts, surname communities, stories and private chat in one installable app.
 - [Sesyme](https://www.lulazel.co.za/project/sesyme/): A co-learning app I created while working at Sesyme in 2019, with question-and-answer learning and a digital reading experience.
 - [LuniaNetwork](https://www.lulazel.co.za/project/lunianetwork/): A personal app I built in 2019 for finding loved ones or items and connecting with people. Removed from Google Play in 2024 after updates stopped.
@@ -130,7 +130,7 @@ You review the work at planned points before each next stage. Reach me on WhatsA
 
 ### How long does a project take?
 
-MVP mockups within 24 hours. Small jobs move fast; connected systems take longer. Full timing is agreed before the build starts.
+Get a clickable MVP mockup within 24 hours of receiving the required information. A working frontend follows; timing depends on the project type and is agreed before the build starts.
 
 ### Do you work with businesses outside South Africa?
 

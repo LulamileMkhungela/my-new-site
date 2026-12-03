@@ -49,13 +49,6 @@
       "message": "Orders used to come through messages all day. Now customers order themselves, reorder in a tap, and I change the menu from my phone. It just works."
     },
     {
-      "name": "Gary Bannatyne",
-      "designation": "Managing Director & Co-founder",
-      "company": "The Digital Academy",
-      "period": "2018–2019 programme",
-      "message": "I would have no hesitation recommending Lulamile for an extended internship or an intern developer role. He has acquired a technical foundation but would benefit greatly from the ability to further hone his skills before he becomes part of a development team."
-    },
-    {
       "name": "Ed Wrede",
       "designation": "Technical Manager",
       "company": "The Digital Academy",
@@ -200,7 +193,7 @@
     },
     {
       "question": "How long does a project take?",
-      "answer": "MVP mockups within 24 hours. Small jobs move fast; connected systems take longer. Full timing is agreed before the build starts.",
+      "answer": "Get a clickable MVP mockup within 24 hours of receiving the required information. A working frontend follows; timing depends on the project type and is agreed before the build starts.",
       "page": "home"
     },
     {
@@ -1105,7 +1098,7 @@
       },
       {
         "title": "Design the experience",
-        "body": "Journeys and screens shaped around your customers. New products get MVP mockups within 24 hours, then you review them with me."
+        "body": "Journeys and screens shaped around your customers. New products get a clickable MVP mockup within 24 hours of receiving the required information, then you review it with me."
       },
       {
         "title": "Build and connect",
@@ -1260,7 +1253,7 @@
         "name": "Restaurants & food businesses",
         "short": "Restaurants",
         "seoTitle": "Restaurant Websites & Online Ordering in SA",
-        "description": "Restaurant websites and online ordering for South African kitchens and takeaways. Real work: FoodieZone, Africa Cuisine, HeritageBites.",
+        "description": "Restaurant websites and online ordering for South African kitchens and takeaways. Real work: FoodieZone and Africa Cuisine; HeritageBites in progress.",
         "lede": "Hungry customers decide fast. I build restaurant sites and online ordering with clear menus that work on any phone.",
         "challenges": [
           "Orders arrive through DMs and calls, and details get missed",
@@ -1685,7 +1678,7 @@
             "start": 0.5,
             "end": 1.3,
             "weeks": "week 1",
-            "body": "Your first MVP mockups land within 24 hours of talking it through, so the idea is something you can point at.",
+            "body": "Your first clickable MVP mockup lands within 24 hours of receiving the required information, so the idea is something you can click through.",
             "points": [
               "Key screens within 24 hours",
               "Direction to react to",
