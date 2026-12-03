@@ -1,0 +1,13 @@
+{
+  "note": "Testimonials parked here after the 2026-12-03 audit. They are NOT rendered on the site and NOT part of the deployed bundle. To restore one, move its object back into the testimonials array in assets/js/site.content.json and run npm run build.",
+  "removedOn": "2026-12-03",
+  "testimonials": [
+    {
+      "name": "Gary Bannatyne",
+      "designation": "Managing Director & Co-founder",
+      "company": "The Digital Academy",
+      "period": "2018–2019 programme",
+      "message": "I would have no hesitation recommending Lulamile for an extended internship or an intern developer role. He has acquired a technical foundation but would benefit greatly from the ability to further hone his skills before he becomes part of a development team."
+    }
+  ]
+}

@@ -503,7 +503,8 @@ Biography and attribution source checked on 2026-11-21:
 - Recommendations: <https://github.com/LulamileMkhungela/portfolio.github.io/blob/main/js/testimonials-data.js>
   (`TESTIMONIALS`). Six messages, names, roles and companies are copied from
   that source; the internship-recommendation note was removed from the
-  published set. Digital Academy notes carry programme context (2018–2019),
+  published set and parked in `docs/pending-testimonials.json` for later use.
+  Digital Academy notes carry programme context (2018–2019),
   not an invented recommendation date; other dates are omitted.
 
 The incorrect Gojo employment claim and unrelated testimonial attributions were

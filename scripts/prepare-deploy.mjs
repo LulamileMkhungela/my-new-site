@@ -25,6 +25,17 @@ const headers=`/*
   Cache-Control: public, max-age=86400
 `;
 fs.writeFileSync(path.join(out,'_headers'),headers);
-const redirects=Object.entries(aliases).filter(([p])=>p!=='/index.html').map(([p,target])=>`${p} ${target==='/'?'/':target+'/'} 301`).join('\n');
-fs.writeFileSync(path.join(out,'_redirects'),redirects+'\n');
+// 301 every legacy URL, in both the .html and extensionless/trailing-slash
+// forms. Without the slash form, hosts that resolve `/contact` to `contact.html`
+// would serve the noindex stub instead of the canonical `contact/index.html`
+// (Search Console logged exactly that as "Excluded by noindex").
+const lines=[];
+for(const [p,target]of Object.entries(aliases).filter(([p])=>p!=='/index.html')){
+  const dest=target==='/'?'/':target+'/';
+  lines.push(`${p} ${dest} 301`);
+  if(!p.endsWith('.html'))lines.push(`${p}/ ${dest} 301`);
+}
+// Extensionless canonical paths whose .html twin exists at the repo root.
+for(const p of['/about','/services','/contact','/tools'])lines.push(`${p} ${p}/ 301`);
+fs.writeFileSync(path.join(out,'_redirects'),[...new Set(lines)].join('\n')+'\n');
 console.log('Publish-ready dist/ created. No deployment, DNS changes or form submissions performed.');

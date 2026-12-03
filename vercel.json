@@ -113,6 +113,96 @@
       "source": "/amazon/ELVD-Wellness",
       "destination": "/portfolio/",
       "statusCode": 301
+    },
+    {
+      "source": "/work/",
+      "destination": "/portfolio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/website-design-conversion/",
+      "destination": "/services/website-design/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand-strategy-and-amazon-growth/",
+      "destination": "/services/ecommerce/",
+      "statusCode": 301
+    },
+    {
+      "source": "/microfinance-impact-consulting/",
+      "destination": "/product-design-strategy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/project/pasio-banking-app/",
+      "destination": "/portfolio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/project/field-assist-app/",
+      "destination": "/portfolio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/project/elaro-solar-webapp/",
+      "destination": "/portfolio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/graphic/pasio-marketing-prints/",
+      "destination": "/portfolio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/amazon/culina-craftique/",
+      "destination": "/portfolio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/amazon/ELVD-Wellness/",
+      "destination": "/portfolio/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/basic-graphic-design",
+      "destination": "/services/graphic-design/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/basic-graphic-design/",
+      "destination": "/services/graphic-design/",
+      "statusCode": 301
+    },
+    {
+      "source": "/industries",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/industries/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools/",
+      "statusCode": 301
     }
   ]
 }
