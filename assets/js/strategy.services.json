@@ -1,0 +1,75 @@
+[
+  {
+    "path": "/product-design-strategy",
+    "slug": "product-design-strategy",
+    "group": "strategy",
+    "title": "Product Design & Strategy",
+    "icon": "layout",
+    "summary": "Product design and strategy for South African teams — research, direction and usable experiences.",
+    "intro": "Turn a business problem into a clear product and a usable experience — from discovery to developer-ready design.",
+    "headline": [
+      "Clarity first.",
+      "Better products."
+    ],
+    "tags": [
+      "Research",
+      "UX & UI design",
+      "Design systems"
+    ],
+    "features": [
+      [
+        "Discovery & research",
+        "Interviews, audits and research to understand your users and goals. Field interviews and usability sessions when real users are available."
+      ],
+      [
+        "Product direction",
+        "Prioritise the right features and define a practical scope for your MVP or next product release."
+      ],
+      [
+        "Journeys & structure",
+        "Map user flows, organise information and simplify the steps people take to complete a task. Map operational touchpoints as well as customer screens."
+      ],
+      [
+        "Interface design",
+        "Clear, accessible screens for websites, apps and tools — designed for local languages and low connectivity."
+      ],
+      [
+        "Prototypes & testing",
+        "Clickable prototypes tested with real users, so the design improves before development."
+      ],
+      [
+        "Systems & handover",
+        "Prepare reusable components, interaction notes and developer-ready designs with support for implementation."
+      ]
+    ],
+    "note": "Research, screens, testing and revisions are agreed upfront. Development is scoped separately.",
+    "prepare": [
+      "Your product idea, audience and business goals",
+      "Current screens, research or known user problems",
+      "Priority features, budget and delivery expectations"
+    ],
+    "related": [
+      "business-systems",
+      "website-design"
+    ],
+    "seoTitle": "App & Product Design (UX/UI) in South Africa",
+    "seoDescription": "App and product design in South Africa: research, UX/UI, prototypes and design systems for web and mobile.",
+    "work": [
+      "sesyme",
+      "lunianetwork",
+      "lulafind"
+    ],
+    "fit": {
+      "good": [
+        "You have an app or platform idea and want to validate it before building",
+        "You need product strategy, user research and design in one place",
+        "You want a clear roadmap and designs your developers can build from"
+      ],
+      "notFor": [
+        "You only need a marketing website — see Website Design",
+        "You want development to start before the problem is understood",
+        "You need a guaranteed business outcome from design alone"
+      ]
+    }
+  }
+]
