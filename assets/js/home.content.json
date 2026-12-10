@@ -1,0 +1,203 @@
+{
+  "hero": {
+    "eyebrow": "Digital studio / Johannesburg",
+    "lines": [
+      "Websites, apps & AI",
+      "built to grow",
+      "your business."
+    ],
+    "description": "Web hosting, websites, apps, business systems, automation and AI — all your tech solutions, built around you wherever you work.",
+    "action": "Get a quote",
+    "secondary": "View pricing"
+  },
+  "sections": [
+    {
+      "id": "hosting",
+      "number": "02",
+      "eyebrow": "Hosting Setup & Management",
+      "watermark": "FOUNDATION",
+      "visual": "hosting",
+      "lines": [
+        "A strong",
+        "foundation.",
+        "Room to grow."
+      ],
+      "description": "Hosting is like plumbing: nobody notices until it leaks. I set up your hosting provider, domain and launch, then keep updates, backups and SSL in check.",
+      "note": "The servers belong to your chosen provider. Plans, renewals and ongoing care are agreed upfront — no surprise invoices.",
+      "links": [
+        {
+          "label": "Hosting setup & support",
+          "to": "/services/web-hosting"
+        }
+      ]
+    },
+    {
+      "id": "websites",
+      "number": "03",
+      "eyebrow": "Website Design & Ecommerce",
+      "watermark": "WEBSITES",
+      "visual": "websites",
+      "lines": [
+        "Look the part.",
+        "Work smart.",
+        "Sell online."
+      ],
+      "description": "Websites, online stores and emails that look good and work. Forms, bookings and payments are tested end to end — no dead buttons.",
+      "links": [
+        {
+          "label": "Website design",
+          "to": "/services/website-design"
+        },
+        {
+          "label": "UX/UI design",
+          "to": "/services/ux-ui-design"
+        },
+        {
+          "label": "Ecommerce",
+          "to": "/services/ecommerce"
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "number": "04",
+      "eyebrow": "Custom Business Systems",
+      "watermark": "CONNECTED",
+      "visual": "systems",
+      "lines": [
+        "Your business.",
+        "Connected.",
+        "Your way."
+      ],
+      "description": "Running on spreadsheets, sticky notes and memory? Let’s talk. I build tools around how you work, from one app to a full platform.",
+      "points": [
+        "CRM and sales pipelines, quoting and invoicing, bookings",
+        "Project and job tracking, stock and asset management, customer and supplier portals",
+        "Staff workflows, dashboards, reporting and integrations"
+      ],
+      "links": [
+        {
+          "label": "Business systems",
+          "to": "/services/business-systems"
+        },
+        {
+          "label": "Product design & strategy",
+          "to": "/product-design-strategy"
+        }
+      ],
+      "note": "These are examples, not a menu. Tell me what your business needs and I’ll scope a solution around it."
+    },
+    {
+      "id": "automation",
+      "number": "05",
+      "eyebrow": "Workflow Automation & AI",
+      "watermark": "MOMENTUM",
+      "visual": "automation",
+      "lines": [
+        "Less repeat.",
+        "More",
+        "momentum."
+      ],
+      "description": "Copy, paste, repeat is not a job description. I connect your tools so repeated tasks run themselves — with AI where it helps and a human check where it matters.",
+      "points": [
+        "Enquiry routing, customer onboarding, follow-ups and reminders",
+        "Document processing, data capture, approvals and task assignment",
+        "Reporting, system synchronisation and AI-assisted drafting or classification"
+      ],
+      "links": [
+        {
+          "label": "Workflow automation & AI",
+          "to": "/services/workflow-automation"
+        }
+      ],
+      "note": "Examples, not a menu. The right setup depends on your tools, provider access and what I agree together."
+    },
+    {
+      "id": "assistants",
+      "number": "06",
+      "eyebrow": "AI Chatbots & Assistants",
+      "watermark": "USEFUL AI",
+      "visual": "assistants",
+      "lines": [
+        "Useful AI.",
+        "Real purpose.",
+        "Human control."
+      ],
+      "description": "AI assistants that answer from your approved information, not from wild guesses. Each one has a clear job, sensible limits and a quick route to a real person.",
+      "points": [
+        "Customer support, product and service guidance, lead qualification and booking assistance",
+        "Internal knowledge search, staff onboarding and document summaries",
+        "Research assistance and connecting enquiries to business workflows"
+      ],
+      "links": [
+        {
+          "label": "AI assistants",
+          "to": "/services/ai-assistants"
+        },
+        {
+          "label": "AI & data engineering",
+          "to": "/services/ai-data-engineering"
+        }
+      ],
+      "note": "Examples, not a menu. The right setup depends on your tools, provider access and what I agree together."
+    },
+    {
+      "id": "design-growth",
+      "number": "07",
+      "eyebrow": "Design, Motion, SEO & Google Ads",
+      "watermark": "STAND OUT",
+      "visual": "design",
+      "lines": [
+        "Be recognised.",
+        "Get found.",
+        "Stand out."
+      ],
+      "description": "Look like you mean it and get found when it counts. Graphic design, brand identity, motion, SEO and Google Ads, working together around your business goals.",
+      "links": [
+        {
+          "label": "Graphic design",
+          "to": "/services/graphic-design"
+        },
+        {
+          "label": "Brand identity",
+          "to": "/services/brand-identity"
+        },
+        {
+          "label": "Motion & animation",
+          "to": "/services/motion-animation"
+        },
+        {
+          "label": "SEO & Search",
+          "to": "/services/seo-and-search"
+        },
+        {
+          "label": "Google Ads",
+          "to": "/services/google-ads"
+        }
+      ]
+    }
+  ],
+  "portfolio": {
+    "number": "08",
+    "eyebrow": "Selected work",
+    "lines": [
+      "Real challenges.",
+      "Considered work.",
+      "Take a look."
+    ],
+    "description": "Real projects for real businesses — apps, websites, systems and product design. Different problems, same habit: making things useful (and occasionally beautiful).",
+    "action": "See my work"
+  },
+  "about": {
+    "number": "09",
+    "eyebrow": "Your digital partner",
+    "lines": [
+      "Meet",
+      "LulaZel.",
+      "Let’s build."
+    ],
+    "description": "Senior design, development and engineering in one person, amplified by AI — shaped around your customers and goals. If it plugs in, I’ll make it behave. Any tech ask, I’ll find the way — and I’ll tell you straight if I can’t.",
+    "second": "From the first chat to launch day and beyond, I handle the big picture and the small print — every project here so far is my own work, with Gurus on standby only when a task needs a specialist.",
+    "action": "About LulaZel"
+  }
+}

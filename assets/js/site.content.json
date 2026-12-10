@@ -1,0 +1,1250 @@
+{
+  "name": "Lulamile M",
+  "location": "Johannesburg, South Africa · Working nationwide and remotely",
+  "email": "mkhungela.l@gmail.com",
+  "process": [
+    {
+      "num": "01",
+      "title": "Tell me what you’re building",
+      "body": "No brief, no jargon, no homework. Just a conversation about where you are and what isn’t working."
+    },
+    {
+      "num": "02",
+      "title": "I map what’s needed",
+      "body": "A clear, written plan with scope, timing and price. No 40-page proposals, no wasted time."
+    },
+    {
+      "num": "03",
+      "title": "I build and ship",
+      "body": "Built in stages with you reviewing as I go, right through to launch. No big reveal, no surprises."
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Cleorise Enoch",
+      "designation": "Business Analyst (HRIT — Business Analyst Specialist)",
+      "company": "Telecommunications group",
+      "period": "",
+      "message": "I asked Lulamile to sit with the people who actually use the app before touching the design. He did — and rebuilt the navigation around how they work, not how the org chart says they work. The search and grouped sections changed the way staff talk about the platform; the \"where do I find\" questions mostly stopped."
+    },
+    {
+      "name": "Stanley Moloto",
+      "designation": "Co-founder · UX/UI/Web Designer",
+      "company": "AddmoreDigital",
+      "period": "",
+      "message": "We had the work, we just could not present it. Lulamile restructured the site around our portfolio and then set up the pipeline behind it. He was as comfortable in the copy as in the code, and proposals stopped being a scramble. Enquiries started arriving with context instead of a question mark."
+    },
+    {
+      "name": "Gracious Mashasha",
+      "designation": "Full Stack Developer",
+      "company": "Nerdma",
+      "period": "",
+      "message": "We built the Nerdma site together and the handover never felt like a handover — the same component names, the same states, the same edges. He tests his own work on a phone before anyone else has to, and he asks the question that saves a rebuild two weeks later."
+    },
+    {
+      "name": "Owner",
+      "designation": "Food Retail",
+      "company": "FoodieZone",
+      "period": "",
+      "message": "Orders used to come through messages all day. Now customers order themselves, reorder in a tap, and I change the menu from my phone. It just works."
+    },
+    {
+      "name": "Ed Wrede",
+      "designation": "Technical Manager",
+      "company": "The Digital Academy",
+      "period": "2018–2019 programme",
+      "message": "Lulamile showed a good grasp of Java OOP principles, good database proficiency and a good grasp of Git and DVCS fundamentals. He was primarily involved with the implementation of the application from ideation and design through to the logic for his team's native Android app. He is good at design for mobile apps, and he assisted the web development team in coming up with intuitive designs."
+    },
+    {
+      "name": "Bongani Dlamini",
+      "designation": "Internal Communications Coordinator",
+      "company": "The Digital Academy",
+      "period": "2018–2019 programme",
+      "message": "Ambition — during his time at The Digital Academy, Lulamile displayed the desire to learn and improve his skills. Top three competencies: ambition, team player, communication."
+    }
+  ],
+  "about": {
+    "intro": "I design, develop and run the tech behind your business — websites, apps, systems, cloud, automation and AI.",
+    "paragraphs": [
+      "I’m a strategist and product developer in Johannesburg. Since 2019 I’ve designed and developed websites, apps and systems for businesses across South Africa and beyond.",
+      "I do it all, amplified by AI — design, frontend, backend and launch, so nothing gets lost between teams. Every project on this site so far I designed and built myself — no hand-offs, no one else’s code. Whatever the tech ask, I’ll find a way to deliver it, and if I ever can’t do something well, I’ll tell you straight instead of promising it."
+    ],
+    "close": "Based in Johannesburg. Working with businesses across South Africa and beyond, in your time zone.",
+    "governance": {
+      "title": "Your data stays under your control",
+      "body": "Practical AI is part of what I offer, but your business data is never handed over without agreement. Every AI feature runs through providers you approve, and what data goes in, what comes back, who can see it and how it is stored are agreed and documented upfront. AI stays inside the agreed scope, with human review before anything reaches your customers, and no AI service gets more access to your systems than the task needs.",
+      "points": [
+        "AI runs only through providers you approve, never with blanket access to your systems",
+        "What data is used, how it is stored and who can see it are agreed and documented before work starts",
+        "Human review sits between the AI and anything your customers or team see",
+        "Where a provider offers it, I choose settings that keep your data out of model training"
+      ]
+    },
+    "principles": [
+      {
+        "title": "Your brief leads",
+        "body": "Every project starts with your goals and constraints, not a template I happen to have lying around."
+      },
+      {
+        "title": "Clear communication",
+        "body": "Agreed scope, regular reviews and plain language. If I slip into jargon, you’re allowed to make me explain it."
+      },
+      {
+        "title": "Involved at every stage",
+        "body": "No black box and no big reveal. You review the work at every stage, and your feedback shapes every pass."
+      },
+      {
+        "title": "Iterate in the open",
+        "body": "Review points are planned into the work, so feedback arrives early — when changes are small and cheap, not the week before launch."
+      },
+      {
+        "title": "Tested before it ships",
+        "body": "Checked across devices and screen sizes before launch, so your customers don’t find the bugs for me."
+      },
+      {
+        "title": "Supported after launch",
+        "body": "A proper handover, clear access and documentation, with optional ongoing support. I don’t build it and vanish."
+      }
+    ],
+    "outOfScope": [
+      {
+        "title": "Printing, photography & filming",
+        "body": "I prepare print-ready files, but printing, photo shoots, live-action filming and event coverage are not offered. Your existing photos and brand assets can be used in the work."
+      },
+      {
+        "title": "Legal, financial & trademark advice",
+        "body": "I design and build; I do not give legal, financial or tax advice, or register trademarks. I work alongside your attorney or accountant where needed."
+      },
+      {
+        "title": "Third-party fees",
+        "body": "Hosting, payment, AI and advertising services are billed by those providers under their own terms. I list these costs upfront, so there are no surprises."
+      }
+    ],
+    "beliefs": [
+      "Senior only",
+      "Every tech solution",
+      "MVP mockups in 24 hours",
+      "Business results"
+    ],
+    "capabilities": [
+      {
+        "label": "Websites & online stores",
+        "to": "/services/website-design"
+      },
+      {
+        "label": "Web & mobile apps",
+        "to": "/portfolio?filter=apps"
+      },
+      {
+        "label": "Business systems & portals",
+        "to": "/services/business-systems"
+      },
+      {
+        "label": "Cloud, hosting & DevOps",
+        "to": "/services/web-hosting"
+      },
+      {
+        "label": "Workflow automation",
+        "to": "/services/workflow-automation"
+      },
+      {
+        "label": "AI assistants & agents",
+        "to": "/services/ai-assistants"
+      },
+      {
+        "label": "Data & AI engineering",
+        "to": "/services/ai-data-engineering"
+      },
+      {
+        "label": "SEO & Google Ads",
+        "to": "/services/seo-and-search"
+      },
+      {
+        "label": "Brand, graphics & motion",
+        "to": "/services/graphic-design"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "What is LulaZel?",
+      "answer": "A brand name, not a typo. LulaZel Digital Studio is me, Lulamile — a strategist and product developer at 41 Juta St, Braamfontein, Johannesburg, building websites, apps, systems and AI.",
+      "page": "home"
+    },
+    {
+      "question": "What does a project cost?",
+      "answer": "Starting prices live on my Pricing page — websites, online stores, systems and design. You get a written quote first, and nothing starts until you approve it.",
+      "page": "home"
+    },
+    {
+      "question": "How do we start working together?",
+      "answer": "Send an enquiry, WhatsApp me or book a meeting. I’ll send a written quote with scope, budget and timing. Nothing starts until you approve it.",
+      "page": "how"
+    },
+    {
+      "question": "Who will work on my project?",
+      "answer": "Me. Every project on this site so far I designed and built myself, from first chat to launch. My Gurus stay on call for backend, AI and graphics when a future task is more complex or the deadline is tight — meet them on my About page.",
+      "page": "how"
+    },
+    {
+      "question": "What does working with you look like?",
+      "answer": "You review the work at planned points before each next stage. Reach me on WhatsApp, email or a call. Everything is tested before launch.",
+      "page": "how"
+    },
+    {
+      "question": "How long does a project take?",
+      "answer": "Get a clickable MVP mockup within 24 hours of receiving the required information. A working frontend follows; timing depends on the project type and is agreed before the build starts.",
+      "page": "home"
+    },
+    {
+      "question": "Do you work with businesses outside South Africa?",
+      "answer": "Yes. LulaZel Digital Studio works remotely with businesses worldwide, whatever your time zone.",
+      "page": "home"
+    },
+    {
+      "question": "Do I need a technical brief before we talk?",
+      "answer": "No. Bring the problem you want to solve — goals, examples and what you use today all help, but a complete technical brief is not required.",
+      "page": "how"
+    },
+    {
+      "question": "What do hosting, payments and AI cost?",
+      "answer": "They’re billed by the providers you choose. I set them up and manage them; you pay their fees directly.",
+      "page": "home"
+    },
+    {
+      "question": "What happens after launch?",
+      "answer": "You receive everything we agreed — access, assets and documentation. Ongoing support and maintenance options are available and agreed before the work starts.",
+      "page": "how"
+    }
+  ],
+  "brand": "LulaZel",
+  "socialProfiles": [
+    {
+      "name": "LinkedIn",
+      "icon": "linkedin",
+      "url": "https://www.linkedin.com/in/lulamile-mkhungela/"
+    },
+    {
+      "name": "Facebook",
+      "icon": "facebook",
+      "url": null
+    },
+    {
+      "name": "Instagram",
+      "icon": "instagram",
+      "url": null
+    }
+  ],
+  "studioName": "LulaZel Digital Studio",
+  "pricing": {
+    "intro": "Prices in rand, no small-print gymnastics. Startup-friendly starting points and a written quote before any work begins.",
+    "packages": [
+      {
+        "id": "website",
+        "label": "Website",
+        "calculatorLabel": "Website",
+        "hint": "A business or marketing website",
+        "icon": "monitor",
+        "from": 8500,
+        "to": 35000,
+        "service": "Website Design",
+        "path": "/services/website-design",
+        "bestFor": "Service businesses, professionals and startups that need a credible site that turns visitors into enquiries.",
+        "includes": [
+          "Positioning, page structure and copy direction",
+          "Responsive, accessible design and development",
+          "Enquiry forms, bookings or analytics connected",
+          "Hosting, domain and launch set up with your provider"
+        ]
+      },
+      {
+        "id": "ecommerce",
+        "label": "Online store",
+        "calculatorLabel": "Online store",
+        "hint": "A store that sells online",
+        "icon": "layers",
+        "from": 15000,
+        "to": 60000,
+        "service": "Ecommerce",
+        "path": "/services/ecommerce",
+        "bestFor": "Brands and retailers ready to sell online with a smooth path from product to checkout.",
+        "includes": [
+          "Product catalogue, categories and search foundations",
+          "Mobile-first product, cart and checkout journey",
+          "Payment gateway connected and tested",
+          "Stock, order notifications and delivery rules"
+        ]
+      },
+      {
+        "id": "app",
+        "label": "App/Progressive Web App",
+        "calculatorLabel": "App/Progressive Web App",
+        "hint": "A mobile or web app",
+        "icon": "app-store",
+        "from": 25000,
+        "to": 80000,
+        "service": "Product Design & Strategy",
+        "path": "/product-design-strategy",
+        "bestFor": "Founders and teams turning an idea into a usable web or mobile product.",
+        "includes": [
+          "Product research, user journeys and direction",
+          "UI design for key screens and flows",
+          "Frontend build with agreed backend services",
+          "Testing, release preparation and handover"
+        ]
+      },
+      {
+        "id": "system",
+        "label": "Business system",
+        "calculatorLabel": "Business system",
+        "hint": "A custom tool, portal or dashboard",
+        "icon": "grid",
+        "from": 35000,
+        "to": 120000,
+        "service": "Business Systems",
+        "path": "/services/business-systems",
+        "bestFor": "Growing businesses replacing spreadsheets and messages with one connected tool.",
+        "includes": [
+          "Process mapping around how your team works",
+          "Custom records, workflows and role-based access",
+          "Dashboards, reports and self-service portals",
+          "Integrations with existing tools where available"
+        ]
+      },
+      {
+        "id": "brand",
+        "label": "Graphic design",
+        "calculatorLabel": "Graphic design",
+        "hint": "Professional design for your brand",
+        "icon": "sparkles",
+        "from": 1500,
+        "to": 15000,
+        "service": "Graphic Design",
+        "path": "/services/graphic-design",
+        "bestFor": "From a single flyer or social media pack to a full set of marketing materials, designed to match your brand.",
+        "includes": [
+          "Logo design or a refresh of your existing mark",
+          "Social media graphics and reusable templates",
+          "Flyers, brochures, menus and business cards, print-ready",
+          "Presentations, banners and digital assets"
+        ]
+      }
+    ],
+    "custom": [
+      {
+        "label": "Web Hosting",
+        "summary": "Provider selection, setup, SSL, backups and ongoing website care.",
+        "service": "Web Hosting",
+        "path": "/services/web-hosting"
+      },
+      {
+        "label": "Workflow Automation & AI",
+        "summary": "Connect your tools and remove repetitive admin with agreed business rules.",
+        "service": "Workflow Automation & AI",
+        "path": "/services/workflow-automation"
+      },
+      {
+        "label": "AI Assistants",
+        "summary": "Assistants that answer from your approved knowledge, with human escalation.",
+        "service": "AI Assistants",
+        "path": "/services/ai-assistants"
+      },
+      {
+        "label": "SEO & Search",
+        "summary": "Technical foundations, search intent and content that helps customers find you.",
+        "service": "SEO & Search",
+        "path": "/services/seo-and-search"
+      },
+      {
+        "label": "Google Ads",
+        "summary": "Focused campaigns with clear goals, tracking and ongoing optimisation.",
+        "service": "Google Ads",
+        "path": "/services/google-ads"
+      },
+      {
+        "label": "UX/UI Design & Audit",
+        "summary": "Usability audits, journeys, wireframes and interface design.",
+        "service": "UX/UI Design & Audit",
+        "path": "/services/ux-ui-design"
+      },
+      {
+        "label": "Brand Identity",
+        "summary": "Logo, identity system, guidelines and pitch decks.",
+        "service": "Brand Identity",
+        "path": "/services/brand-identity"
+      },
+      {
+        "label": "Motion Design & Animation",
+        "summary": "Explainer videos, motion graphics and social video.",
+        "service": "Motion Design & Animation",
+        "path": "/services/motion-animation"
+      },
+      {
+        "label": "AI & Data Engineering",
+        "summary": "Pipelines, dashboards, cloud backends and custom AI features.",
+        "service": "AI & Data Engineering",
+        "path": "/services/ai-data-engineering"
+      }
+    ],
+    "terms": [
+      {
+        "title": "Starting prices, not fixed fees",
+        "body": "Prices show where typical projects begin. Your final quote depends on pages, features, integrations and timeline."
+      },
+      {
+        "title": "Start small, grow in phases",
+        "body": "Launch the essentials first and add features as your business grows. Each phase gets its own written scope and quote, so you only pay for what you need now."
+      },
+      {
+        "title": "Written quote before work starts",
+        "body": "You approve a written scope covering deliverables, responsibilities, budget and timing. Nothing starts until you approve it."
+      },
+      {
+        "title": "Third-party costs are separate",
+        "body": "Hosting, domains, paid apps, payment-gateway fees and ad spend are billed by those providers. I list them upfront, so nothing jumps out at you later."
+      },
+      {
+        "title": "Support after launch",
+        "body": "You receive the access, assets and documentation agreed. Ongoing support and maintenance options are agreed upfront."
+      }
+    ],
+    "open": {
+      "label": "Something else",
+      "bestFor": "Not sure which package fits, or combining several services? Tell me what you have in mind.",
+      "includes": [
+        "A short conversation about your goals",
+        "Recommended approach and services",
+        "Written quote before any work begins",
+        "Combine design, build, hosting and growth"
+      ]
+    }
+  },
+  "howWeWork": {
+    "intro": "How a project runs, who does what and the ways to work with me — so you know exactly what happens after you hit send.",
+    "steps": [
+      {
+        "title": "Talk it through",
+        "body": "Tell me what you’re building and what isn’t working. No brief required — goals, examples and what you use today are enough to start."
+      },
+      {
+        "title": "Agree a written scope",
+        "body": "You get a written quote covering deliverables, responsibilities, budget and timing. Nothing starts until you approve it."
+      },
+      {
+        "title": "Design the experience",
+        "body": "Journeys and screens shaped around your customers. New products get a clickable MVP mockup within 24 hours of receiving the required information, then you review it with me."
+      },
+      {
+        "title": "Build and connect",
+        "body": "Design and development move together. Providers, forms, bookings and payments are set up and connected."
+      },
+      {
+        "title": "Test and launch",
+        "body": "The agreed journeys are tested end to end before a considered launch."
+      },
+      {
+        "title": "Hand over and support",
+        "body": "You receive the access, assets and documentation agreed. Ongoing support and maintenance options are agreed upfront."
+      }
+    ],
+    "roles": [
+      {
+        "who": "Strategist & product developer",
+        "what": "Strategy, design, frontend, provider setup, testing and launch — from first chat to handover."
+      },
+      {
+        "who": "Graphic designer & animator",
+        "what": "On standby for when a task needs them: brand visuals, social and print graphics, motion graphics and animated explainers."
+      },
+      {
+        "who": "Backend & AI engineer",
+        "what": "On standby for when a task needs them: databases, APIs, cloud infrastructure and AI features, from my certified AI and backend engineer."
+      },
+      {
+        "who": "Automation tester",
+        "what": "On standby for when a task needs them: automated test suites and end-to-end checks across devices and browsers, so the agreed journeys keep working before launch and after every update."
+      },
+      {
+        "who": "You",
+        "what": "Your goals, content such as copy, photos and product details, brand assets, feedback at each review point and final approvals."
+      },
+      {
+        "who": "Your chosen providers",
+        "what": "Hosting, domains, payment gateways, booking, email and AI services. Their fees are billed by them under their own terms."
+      }
+    ],
+    "ways": [
+      {
+        "title": "A fixed-scope project",
+        "body": "One written quote for a website, online store, app or business system. Starting prices are published and the scope is agreed before work starts.",
+        "link": "/pricing",
+        "linkLabel": "See starting prices"
+      },
+      {
+        "title": "One focused piece first",
+        "body": "Scope one focused solution now — a landing page, an automation or an AI assistant — and connect more services later as your needs grow.",
+        "link": "/services",
+        "linkLabel": "Browse services"
+      },
+      {
+        "title": "Support after launch",
+        "body": "Hosting management, updates and ongoing improvements, agreed upfront so you know what’s covered.",
+        "link": "/services/web-hosting",
+        "linkLabel": "Web Hosting"
+      }
+    ],
+    "rhythm": [
+      "Review points are planned into your scope, so you see progress and give feedback before the next stage.",
+      "Questions can go through WhatsApp, email or a booked call — whichever suits you.",
+      "Johannesburg-based, working with businesses across South Africa and remotely, whatever your time zone."
+    ],
+    "why": [
+      {
+        "title": "One person designs and builds",
+        "body": "I design your project and build it too, so nothing gets lost in a hand-off between agencies."
+      },
+      {
+        "title": "A written scope and a starting price",
+        "body": "Starting prices are published and the scope is agreed in writing before work starts. Third-party costs are listed separately."
+      },
+      {
+        "title": "Gurus on standby",
+        "body": "I lead every project. My Gurus step in for heavy backend, AI and graphics work."
+      }
+    ]
+  },
+  "address": {
+    "street": "41 Juta St",
+    "suburb": "Braamfontein",
+    "city": "Johannesburg",
+    "postalCode": "2017",
+    "region": "Gauteng",
+    "country": "ZA",
+    "display": "41 Juta St, Braamfontein, Johannesburg, 2017"
+  },
+  "team": {
+    "title": "Meet the Gurus.",
+    "intro": "On standby for the more complex tasks and the tight deadlines — backend, AI, graphic design and testing, done in the wink of an eye.",
+    "members": [
+      {
+        "id": "lulamile",
+        "name": "Lulamile Mkhungela",
+        "role": "Strategist | Product Developer",
+        "photo": "/assets/img/lulamile-avatar.webp",
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/lulamile-mkhungela/",
+          "email": "mkhungela.l@gmail.com",
+          "phone": "+27837195064",
+          "phoneDisplay": "+27 83 719 5064"
+        }
+      },
+      {
+        "id": "ronald",
+        "name": "Ronald Modiba",
+        "role": "Graphic Designer | Motion | Animation",
+        "photo": null,
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/ronald-modiba-ba4451131",
+          "email": "ronald.mronza@gmail.com",
+          "phone": "+27607089787",
+          "phoneDisplay": "+27 60 708 9787"
+        }
+      },
+      {
+        "id": "keitumetse",
+        "name": "Keitumetse Donald Bokaba",
+        "role": "Backend & AI Engineer",
+        "photo": null,
+        "links": {
+          "linkedin": "https://www.linkedin.com/in/keitumetse-donald-bokaba-2093a1a3/",
+          "email": "donald.bokaba@gmail.com",
+          "phone": "+27711111979",
+          "phoneDisplay": "+27 71 111 1979"
+        }
+      },
+      {
+        "id": "siphelele",
+        "name": "Siphelele Ntuli",
+        "role": "Automation Tester",
+        "photo": null,
+        "links": {
+          "linkedin": null,
+          "email": null,
+          "phone": "+27651456953",
+          "phoneDisplay": "+27 65 145 6953"
+        }
+      }
+    ]
+  },
+  "industries": {
+    "title": "Industries",
+    "seoTitle": "Industries I Design For: Restaurants, Small Business, Firms, Startups & NGOs",
+    "description": "Websites, apps and systems for restaurants, small businesses, professional firms, startups, NGOs and government in South Africa.",
+    "intro": "A list, not a fence — if you need a website, app or system, let’s talk.",
+    "items": [
+      {
+        "slug": "restaurants",
+        "name": "Restaurants & food businesses",
+        "short": "Restaurants",
+        "seoTitle": "Restaurant Websites & Online Ordering in SA",
+        "description": "Restaurant websites and online ordering for South African kitchens and takeaways. Real work: FoodieZone and Africa Cuisine; HeritageBites in progress.",
+        "lede": "Hungry customers decide fast. I build restaurant sites and online ordering with clear menus that work on any phone.",
+        "challenges": [
+          "Orders arrive through DMs and calls, and details get missed",
+          "Menus are PDFs or photos that are hard to read on a phone",
+          "Customers can’t quickly find your hours, location or delivery area",
+          "Third-party delivery apps take a share of every order"
+        ],
+        "builds": [
+          [
+            "Restaurant website",
+            "Menu, hours, location, photos and click-to-call, built light enough for prepaid data.",
+            "website-design"
+          ],
+          [
+            "Online ordering",
+            "A clear menu, item options, basket and checkout with a local payment gateway or pay on collection.",
+            "ecommerce"
+          ],
+          [
+            "Ordering web app",
+            "An installable web app customers add to their home screen for quick reorders, with no app store needed.",
+            "ecommerce"
+          ],
+          [
+            "Kitchen tools",
+            "Order notifications, stock and simple dashboards for the team.",
+            "business-systems"
+          ],
+          [
+            "Google Maps presence",
+            "Google Business Profile and local search foundations so nearby customers find you.",
+            "seo-and-search"
+          ],
+          [
+            "Menus & social graphics",
+            "Printable menus, specials and social posts in your brand.",
+            "graphic-design"
+          ]
+        ],
+        "contextTitle": "From DMs to a structured order.",
+        "context": [
+          "FoodieZone, a kitchen in Pimville, Soweto, used to take orders through direct messages. I designed and built an ordering web app around how customers browse — a clear menu, explicit item choices and basket contents, and a faster path to reorder.",
+          "Africa Cuisine in Braamfontein got a restaurant website and web app, and HeritageBites — an online ordering site for South African home-style food — is in progress. Each starts with the same question: what’s the quickest path from hungry to ordered?"
+        ],
+        "projects": [
+          "foodiezone",
+          "africa-cuisine",
+          "heritagebites"
+        ],
+        "faq": [
+          {
+            "q": "Do I need my own ordering system if I’m on delivery apps?",
+            "a": "Not necessarily — many restaurants use both. Your own ordering gives regular customers a direct way to order, while delivery apps can bring new customers. I’ll help you decide what mix makes sense for your kitchen."
+          },
+          {
+            "q": "How much does a restaurant website cost?",
+            "a": "Websites start from {from:website}, and online stores with ordering and payments from {from:ecommerce}. Payment-gateway and delivery-provider fees are charged separately by those providers. You get a written quote before work begins."
+          },
+          {
+            "q": "Can customers order without downloading an app?",
+            "a": "Yes. An installable web app runs in the browser and can be added to the home screen like an app, so customers can reorder in a few taps without visiting an app store."
+          }
+        ],
+        "summary": "Restaurant websites, online ordering and menus that work on any phone.",
+        "group": "business"
+      },
+      {
+        "slug": "small-business",
+        "name": "Small businesses & retailers",
+        "short": "Small businesses",
+        "seoTitle": "Websites & Online Stores for Small Businesses",
+        "description": "Websites, WhatsApp storefronts, online stores and simple tools for South African small businesses. Websites from {from:website}.",
+        "lede": "Small businesses need simple tech: a clear way to be found, show what’s on offer and get paid. That’s what I build.",
+        "challenges": [
+          "Selling through WhatsApp and social media, with orders lost in chats",
+          "Stock, sales and customer debts tracked on paper or from memory",
+          "No simple way for new customers to find you on Google",
+          "Little time to manage technology on top of running the business"
+        ],
+        "builds": [
+          [
+            "Business website",
+            "Who you are, what you sell, prices, location and WhatsApp — in a few clear pages.",
+            "website-design"
+          ],
+          [
+            "WhatsApp storefront",
+            "A product catalogue that opens WhatsApp with the order details pre-filled.",
+            "ecommerce"
+          ],
+          [
+            "Online store",
+            "Product catalogue, checkout, local payment gateways and delivery rules.",
+            "ecommerce"
+          ],
+          [
+            "Simple business tools",
+            "Sales, stock and customer records your team can actually keep up to date.",
+            "business-systems"
+          ],
+          [
+            "Logo & marketing graphics",
+            "A simple logo, flyers, social posts and business cards.",
+            "graphic-design"
+          ],
+          [
+            "Get found locally",
+            "Google Business Profile and local search foundations.",
+            "seo-and-search"
+          ]
+        ],
+        "contextTitle": "Simple tools for real small businesses.",
+        "context": [
+          "SK Finds, a seller of car accessories and plush toys in Thembisa, needed a simple way to show products and take orders without a full store. I built a WhatsApp storefront: browse the range, tap, and the order arrives as a ready-to-send message.",
+          "I also build OneScreen Business, a cross-platform app for South African small and informal businesses that turns spoken or typed sales into records and tracks money, stock and customer debts. It shapes how I think about small-business tools: simple, mobile-first and built around how owners actually work."
+        ],
+        "projects": [
+          "sk-finds",
+          "onescreen-business"
+        ],
+        "faq": [
+          {
+            "q": "What’s the most affordable way to start?",
+            "a": "For many small businesses, a focused website or a WhatsApp storefront is the best first step. Websites start from {from:website}. Tell me your budget and I’ll suggest the smallest useful first version — and say so if a free Google Business Profile is the better place to start."
+          },
+          {
+            "q": "Can I update prices and products myself?",
+            "a": "Yes. I set up content you can edit after launch and show you how, so simple changes don’t need a developer."
+          },
+          {
+            "q": "Do you work with informal and home-based businesses?",
+            "a": "Yes. Several of my projects are for small, local and home-based businesses. I keep the scope practical and the tools simple."
+          }
+        ],
+        "summary": "Websites, WhatsApp storefronts and simple tools that help customers buy.",
+        "group": "business"
+      },
+      {
+        "slug": "professional-services",
+        "name": "Accountants, consultants & professional firms",
+        "short": "Professional services",
+        "seoTitle": "Websites for Accountants & Professional Firms",
+        "description": "Websites and client portals for accountants, consultants and law firms in South Africa — credible, clear and easy to update.",
+        "lede": "Clients choose a firm they trust. I build professional sites that show your services and people clearly and are easy to update.",
+        "challenges": [
+          "An outdated website that undersells the firm’s expertise",
+          "Service lines buried in long pages, so clients can’t find what they need",
+          "Enquiries arriving by email with no tracking or follow-up",
+          "Documents and client requests scattered across email threads"
+        ],
+        "builds": [
+          [
+            "Firm website",
+            "Service lines, credentials, team, offices and a clear way to start — with a CMS your team can update.",
+            "website-design"
+          ],
+          [
+            "Brand & pitch decks",
+            "A consistent identity, proposal templates and pitch decks.",
+            "brand-identity"
+          ],
+          [
+            "Client portals",
+            "Secure access to documents, requests and updates for your clients.",
+            "business-systems"
+          ],
+          [
+            "Enquiry & CRM automation",
+            "Route enquiries to the right person, update your CRM and trigger follow-ups.",
+            "workflow-automation"
+          ],
+          [
+            "Search visibility",
+            "Service and location pages plus technical SEO for the searches clients make.",
+            "seo-and-search"
+          ],
+          [
+            "Knowledge assistant",
+            "An AI assistant that answers from your approved guidance, with human review.",
+            "ai-assistants"
+          ]
+        ],
+        "contextTitle": "Services, proof, people, contact.",
+        "context": [
+          "For SnB Chartered Accountants & Auditors, I created the firm’s first proper website: information organised around service scope, credentials, offices and how to start, a responsive hand-coded build and a CMS handover so the firm could maintain its own pages.",
+          "For Nerdma, a governance, risk and sustainability intelligence business, I redesigned the website around problem, product and proof, and designed the product dashboards behind it. AddmoreDigital’s agency website connects search-friendly pages to CRM-connected enquiries."
+        ],
+        "projects": [
+          "snb",
+          "nerdma",
+          "addmoredigital"
+        ],
+        "faq": [
+          {
+            "q": "Can our team update the website ourselves?",
+            "a": "Yes. I set up a content management system and walk your team through it, as I did for SnB, so you can update people, services and news without a developer."
+          },
+          {
+            "q": "How much does a website for a professional firm cost?",
+            "a": "Websites start from {from:website}, and client portals and other business systems from {from:system}. Your written quote reflects the pages, features and integrations you need."
+          },
+          {
+            "q": "How do you handle sensitive client information?",
+            "a": "Forms, portals and integrations are designed with POPIA in mind: I agree what data is collected, where it is stored and who can access it before any build starts."
+          }
+        ],
+        "summary": "Credible websites and client portals for firms that win on trust.",
+        "group": "business"
+      },
+      {
+        "slug": "startups",
+        "name": "Startups & app founders",
+        "short": "Startups",
+        "seoTitle": "Startup App & MVP Design in South Africa",
+        "description": "Product strategy, UX/UI, MVPs and apps for South African founders, with Gurus on call for backend and AI. Apps from {from:app}.",
+        "lede": "Big idea, limited runway. I turn it into a focused product — research, design, prototype and a working build.",
+        "challenges": [
+          "An idea that’s still too broad to build well",
+          "Developers waiting on designs, or designs that can’t be built",
+          "Too many features planned for a first release",
+          "No clear way to test with real users before spending on development"
+        ],
+        "builds": [
+          [
+            "Product strategy",
+            "Clarify the problem, the users and the smallest valuable first release.",
+            "product-design-strategy"
+          ],
+          [
+            "UX/UI & prototypes",
+            "Journeys, wireframes and clickable prototypes to test before you build.",
+            "ux-ui-design"
+          ],
+          [
+            "MVP web & mobile apps",
+            "Frontend builds with agreed backend services, ready for real users.",
+            "product-design-strategy"
+          ],
+          [
+            "Backend, data & AI",
+            "Databases, APIs, cloud and AI features from my certified AI and backend engineer.",
+            "ai-data-engineering"
+          ],
+          [
+            "Brand & pitch deck",
+            "An identity and investor deck that match the product.",
+            "brand-identity"
+          ],
+          [
+            "Launch & growth",
+            "Landing pages, SEO foundations and focused ad campaigns.",
+            "google-ads"
+          ]
+        ],
+        "contextTitle": "I’ve built products from the first idea.",
+        "context": [
+          "I know the trade-offs founders face. I designed and built Sesyme’s co-learning app while working at the startup in 2019, and ProdOps explores a role-based product workspace from brief to handoff. I also build my own products, such as OneScreen Business and LulaFind.",
+          "That experience shapes how I work with founders: define the smallest useful release, test it with real people early, and keep the design system and code clean enough to grow."
+        ],
+        "projects": [
+          "sesyme",
+          "prodops"
+        ],
+        "faq": [
+          {
+            "q": "How much does an MVP cost?",
+            "a": "App projects start from {from:app}. The quote depends on the number of screens, features, integrations and platforms. I often recommend starting with research and a clickable prototype so you can test the idea before committing to a full build."
+          },
+          {
+            "q": "Do you build native or cross-platform apps?",
+            "a": "Usually cross-platform, so one codebase runs on the web, Android and iOS — LulaFind, for example, is an Angular and Ionic app with Capacitor shells for Android and iOS. I recommend native only when a feature genuinely needs it."
+          },
+          {
+            "q": "Will I own the code and designs?",
+            "a": "Ownership, licences and handover are set out in your written scope. You typically receive the source code, design files and documentation at handover."
+          }
+        ],
+        "summary": "Product strategy, UX/UI design and first releases for founders.",
+        "group": "product"
+      },
+      {
+        "slug": "community",
+        "name": "NGOs & community organisations",
+        "short": "NGOs & community",
+        "seoTitle": "Websites & Apps for NGOs and Non-Profits",
+        "description": "Accessible websites and apps for South African NGOs and community groups — built for low data, many languages and sensitive info.",
+        "lede": "Your people may be on low-cost phones and limited data. I build accessible sites and apps that still reach them.",
+        "challenges": [
+          "Important information hidden in PDFs and long documents",
+          "Audiences with low data, older phones and different languages",
+          "Sensitive personal information that must be protected",
+          "Small teams and tight budgets to maintain the platform"
+        ],
+        "builds": [
+          [
+            "Organisation website",
+            "Your mission, programmes, impact and how to get involved or donate.",
+            "website-design"
+          ],
+          [
+            "Information libraries",
+            "Searchable documents with plain-language summaries beside the source.",
+            "business-systems"
+          ],
+          [
+            "Community apps",
+            "Installable apps for reporting, alerts and connecting people.",
+            "product-design-strategy"
+          ],
+          [
+            "Accessible UX",
+            "Plain language, readable layouts and journeys tested with real users.",
+            "ux-ui-design"
+          ],
+          [
+            "Explainer animation",
+            "Short animated explainers that make complex topics easy to follow.",
+            "motion-animation"
+          ],
+          [
+            "Data & AI, carefully",
+            "Search and AI features with clear governance and human review.",
+            "ai-data-engineering"
+          ]
+        ],
+        "contextTitle": "Information within reach. Handled with care.",
+        "context": [
+          "LulaFind is a community search app that brings missing-person posters, sightings, danger alerts and private chat together. LulaGazette is a searchable civic legal-information library that shows source documents beside their summaries.",
+          "In 2021, one of my Gurus and I were part of the winning team at Empire Partner Foundation’s GBV hackathon with HashScape, a mobile app concept that uses AI to help identify signs of abuse. That work showed me how much care sensitive, safety-related products need."
+        ],
+        "projects": [
+          "lulafind",
+          "lulagazette",
+          "wethinkcode-gbv"
+        ],
+        "faq": [
+          {
+            "q": "Do you have pricing for NGOs?",
+            "a": "My published starting prices apply, and I’m happy to scope a smaller first phase to fit a programme budget or funding cycle. Websites start from {from:website}."
+          },
+          {
+            "q": "Can the site work in more than one language?",
+            "a": "Yes. I build multilingual sites and apps. Translations are supplied by you or professional translators so the language is accurate."
+          },
+          {
+            "q": "How do you protect sensitive information?",
+            "a": "I collect only what’s needed, agree where data is stored and who can access it before building, and follow POPIA. For safety-related features I add human review and clear limits on what any AI is allowed to do."
+          }
+        ],
+        "summary": "Accessible websites and apps for low-cost phones and many languages.",
+        "group": "product"
+      }
+    ],
+    "groups": [
+      {
+        "id": "government",
+        "label": "Government"
+      },
+      {
+        "id": "business",
+        "label": "Businesses"
+      },
+      {
+        "id": "product",
+        "label": "Products & public good"
+      }
+    ],
+    "clients": [
+      {
+        "group": "government",
+        "id": "dpsa",
+        "name": "Department of Public Service and Administration",
+        "summary": "Power Apps and portals I designed for the public service.",
+        "work": [
+          "DecisionGrid",
+          "Design System & Components",
+          "Discipline Management System",
+          "PILIR Management System",
+          "CABS Memo",
+          "Strategic Planning System",
+          "Provision of Norms and Standards"
+        ]
+      }
+    ]
+  },
+  "timeline": {
+    "title": "Timeline & Process",
+    "lead": [
+      "No static mockups. ",
+      "You see a working frontend from week 1",
+      " – our engineers finish the backend."
+    ],
+    "contacts": "Your contacts",
+    "contactsTeam": "+ design & engineering team",
+    "default": "brand",
+    "tabs": [
+      {
+        "id": "product",
+        "label": "UI/UX & Product Design",
+        "time": "from 2 weeks",
+        "weeks": 4,
+        "chips": [
+          "Startups",
+          "Apps & SaaS",
+          "Small business"
+        ],
+        "steps": [
+          {
+            "name": "Research",
+            "start": 0,
+            "end": 0.6,
+            "weeks": "week 1",
+            "body": "Your goals, your users and your competitors, mapped before a single screen is drawn.",
+            "points": [
+              "Goals and success measures",
+              "User and competitor research",
+              "Feature priorities"
+            ]
+          },
+          {
+            "name": "MVP mockups",
+            "start": 0.5,
+            "end": 1.3,
+            "weeks": "week 1",
+            "body": "Your first clickable MVP mockup lands within 24 hours of receiving the required information, so the idea is something you can click through.",
+            "points": [
+              "Key screens within 24 hours",
+              "Direction to react to",
+              "Scope sharpened early"
+            ]
+          },
+          {
+            "name": "UX flows & UI",
+            "start": 1.1,
+            "end": 2.4,
+            "weeks": "weeks 2–3",
+            "body": "User journeys and screen designs for every key flow, reviewed with you each week.",
+            "points": [
+              "User flows",
+              "UI for key screens",
+              "Design system foundations"
+            ]
+          },
+          {
+            "name": "Prototype in action",
+            "code": true,
+            "start": 2.1,
+            "end": 3.5,
+            "weeks": "weeks 3–4",
+            "body": "Your product lives in code: a working frontend you can click through on your own phone.",
+            "points": [
+              "Working frontend",
+              "Real data where it counts",
+              "Tested by Siphelele"
+            ]
+          },
+          {
+            "name": "Handoff",
+            "start": 3.3,
+            "end": 4,
+            "weeks": "week 4",
+            "body": "Designs, code and documentation handed over, ready to build on or launch.",
+            "points": [
+              "Source files and code",
+              "Documentation",
+              "Next-release plan"
+            ]
+          },
+          {
+            "name": "Support",
+            "support": true,
+            "start": 3.7,
+            "end": 4,
+            "weeks": "ongoing",
+            "body": "Fixes, improvements and the next release when you are ready for it.",
+            "points": [
+              "Fixes and updates",
+              "Next release",
+              "Ongoing advice"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "website",
+        "label": "Website Design & Development",
+        "time": "from 1 week",
+        "weeks": 3,
+        "chips": [
+          "Small business",
+          "Restaurants",
+          "Professional firms"
+        ],
+        "steps": [
+          {
+            "name": "Brief & structure",
+            "start": 0,
+            "end": 0.6,
+            "weeks": "week 1",
+            "body": "What the site must do, who it is for and which pages it needs — agreed in plain language.",
+            "points": [
+              "Goals and audience",
+              "Page structure",
+              "Content plan"
+            ]
+          },
+          {
+            "name": "Design",
+            "start": 0.45,
+            "end": 1.35,
+            "weeks": "weeks 1–2",
+            "body": "The look and the layout for every page, built around your brand and your customers.",
+            "points": [
+              "Homepage and key pages",
+              "Mobile-first layouts",
+              "Brand-matched visuals"
+            ]
+          },
+          {
+            "name": "Build",
+            "code": true,
+            "start": 1.1,
+            "end": 2.3,
+            "weeks": "weeks 2–3",
+            "body": "Your site lives in code from week 1: a working, responsive build you can open on any device.",
+            "points": [
+              "Responsive build",
+              "Forms and integrations",
+              "Editable content"
+            ]
+          },
+          {
+            "name": "Content & SEO",
+            "start": 1.9,
+            "end": 2.6,
+            "weeks": "week 3",
+            "body": "Copy, images, titles and search basics in place so people can actually find you.",
+            "points": [
+              "Page titles and descriptions",
+              "Sitemap and analytics",
+              "Google Business Profile tips"
+            ]
+          },
+          {
+            "name": "Launch",
+            "start": 2.4,
+            "end": 3,
+            "weeks": "week 3",
+            "body": "Tested across devices, connected to your domain and switched on.",
+            "points": [
+              "Cross-device testing",
+              "Domain and hosting",
+              "Go-live checks"
+            ]
+          },
+          {
+            "name": "Support",
+            "support": true,
+            "start": 2.75,
+            "end": 3,
+            "weeks": "ongoing",
+            "body": "Updates, fixes and improvements after launch, so the site keeps working for you.",
+            "points": [
+              "Updates and fixes",
+              "Hosting care",
+              "Improvements"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "brand",
+        "label": "Brand Identity",
+        "time": "from 1 week",
+        "weeks": 3,
+        "chips": [
+          "Startups",
+          "Rebrands",
+          "Small business"
+        ],
+        "steps": [
+          {
+            "name": "Research",
+            "start": 0,
+            "end": 0.6,
+            "weeks": "week 1",
+            "body": "Your market, your competitors and your customers, so the brand stands for something.",
+            "points": [
+              "Market and competitors",
+              "Audience",
+              "Brand direction"
+            ]
+          },
+          {
+            "name": "Concepts",
+            "start": 0.5,
+            "end": 1.4,
+            "weeks": "weeks 1–2",
+            "body": "A few distinct directions to react to, each with a logo idea, colour and type.",
+            "points": [
+              "Logo concepts",
+              "Colour and type",
+              "Mood and tone"
+            ]
+          },
+          {
+            "name": "Identity system",
+            "start": 1.2,
+            "end": 2.3,
+            "weeks": "week 2",
+            "body": "The chosen direction grown into a full system that works everywhere.",
+            "points": [
+              "Logo suite",
+              "Colour palette and typography",
+              "Icons and graphic elements"
+            ]
+          },
+          {
+            "name": "Brand in action",
+            "code": true,
+            "start": 1.6,
+            "end": 3,
+            "weeks": "weeks 2–3",
+            "body": "Your identity lives in code: a working brand page, animated logo and key screens.",
+            "points": [
+              "Live brand page",
+              "Animated logo",
+              "Key product or site screens"
+            ]
+          },
+          {
+            "name": "Guidelines",
+            "start": 2.2,
+            "end": 2.8,
+            "weeks": "week 3",
+            "body": "Clear rules for using the brand, so it stays consistent after handover.",
+            "points": [
+              "Brand guidelines",
+              "Templates",
+              "Source files"
+            ]
+          },
+          {
+            "name": "Support",
+            "support": true,
+            "start": 2.6,
+            "end": 3,
+            "weeks": "ongoing",
+            "body": "New assets, campaigns and refinements whenever the brand needs them.",
+            "points": [
+              "New assets",
+              "Campaign graphics",
+              "Refinements"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

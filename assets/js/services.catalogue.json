@@ -1,0 +1,921 @@
+{
+  "groups": [
+    {
+      "id": "web",
+      "title": "Get your business online",
+      "label": "Web & ecommerce"
+    },
+    {
+      "id": "systems",
+      "title": "Make everyday work easier",
+      "label": "Systems & AI"
+    },
+    {
+      "id": "growth",
+      "title": "Reach the right people",
+      "label": "Design & marketing"
+    }
+  ],
+  "services": [
+    {
+      "slug": "web-hosting",
+      "group": "web",
+      "title": "Web Hosting",
+      "icon": "server",
+      "summary": "Hosting setup, provider selection and ongoing website management for South African businesses.",
+      "intro": "Hosting is like plumbing: nobody notices until it leaks. I pick a suitable provider, set your site up and look after it. It runs on an external provider’s infrastructure.",
+      "tags": [
+        "Provider selection",
+        "Setup & launch",
+        "Ongoing management"
+      ],
+      "features": [
+        [
+          "Choose the right provider",
+          "Compare hosting providers and plans around your website, budget, expected traffic, required features and support needs."
+        ],
+        [
+          "Hosting setup & deployment",
+          "Set up your chosen hosting account, connect your domain and DNS, deploy the website, and check the launch or migration. Connect domain email settings where needed."
+        ],
+        [
+          "Technical performance",
+          "Configure caching, compression and delivery settings available on your chosen platform. Investigate loading issues and coordinate hosting-side problems with the provider."
+        ],
+        [
+          "SSL & HTTPS",
+          "Configure the provider’s available SSL certificates, secure connections and domain redirects, then check that visitors reach the right website."
+        ],
+        [
+          "Website care & provider support",
+          "Manage agreed updates, monitoring and troubleshooting. Coordinate with external support teams when an issue needs action from your hosting or connected service provider."
+        ],
+        [
+          "Backups & recovery",
+          "Set up supported backups, agree frequency and retention, and document restore and rollback steps. Recovery options depend on your provider and plan."
+        ]
+      ],
+      "note": "Provider fees, renewals and who does what are agreed upfront. Uptime follows the provider’s terms; my support follows the agreed scope — not a 24/7 promise.",
+      "prepare": [
+        "Your current website, platform, domain and hosting provider, if any",
+        "Your budget, traffic needs, provider accounts and required external services",
+        "Launch or migration goals, backup needs and the support you want after launch"
+      ],
+      "related": [
+        "website-design",
+        "ecommerce"
+      ],
+      "source": "https://digitalrhino.co.za/web-hosting/",
+      "seoTitle": "Website Hosting Setup & Management in South Africa",
+      "seoDescription": "Website hosting setup and management in South Africa: domain, SSL and ongoing care, on hosting from your chosen provider.",
+      "fit": {
+        "good": [
+          "You want a website that stays online, secure and backed up without managing servers yourself",
+          "You need help choosing between hosting providers and plans",
+          "You want SSL, domains and email set up correctly the first time"
+        ],
+        "notFor": [
+          "You need a large-scale, multi-region cloud platform with a 24/7 operations team",
+          "You want a hosting company — I set up and manage providers, I am not one",
+          "You only need the cheapest possible plan with no setup or support"
+        ]
+      }
+    },
+    {
+      "slug": "website-design",
+      "group": "web",
+      "title": "Website Design",
+      "icon": "layout",
+      "summary": "Website design and frontend development for South African businesses, plus HTML email design and integrations.",
+      "intro": "Nobody gets a second first impression. I design and build responsive websites with working forms, bookings and email — tested before launch.",
+      "tags": [
+        "Website design",
+        "Landing pages",
+        "Conversion UX"
+      ],
+      "features": [
+        [
+          "Website & conversion review",
+          "Identify unclear messages, confusing navigation and barriers to enquiry or purchase. Use available analytics and customer feedback to prioritise improvements."
+        ],
+        [
+          "Positioning & content structure",
+          "Clarify your audience, value proposition and the questions your pages need to answer. Organise messages, page hierarchy and copy direction around those needs."
+        ],
+        [
+          "Focused landing pages",
+          "Design clear service, product or campaign pages with relevant benefits, supporting evidence and a purposeful call to action."
+        ],
+        [
+          "Responsive & accessible UX",
+          "Improve readability, navigation and form interactions across screen sizes. Consider language, accessibility and first-time digital users."
+        ],
+        [
+          "Provider selection & integrations",
+          "Help choose and connect suitable services for forms, email, bookings, analytics, payments or other agreed needs. Configure available APIs, webhooks or platform integrations and test that information reaches the right place."
+        ],
+        [
+          "Measurement & iteration",
+          "Agree useful events and consent requirements, then review available traffic and enquiry data to guide changes. Conversion results depend on the offer, audience and wider experience."
+        ]
+      ],
+      "note": "Pages, frontend development, integrations, testing and revisions are scoped upfront. Hosting sits under Web Hosting. Integrations depend on supported APIs and permissions. Third-party fees, email sending, consent and unsubscribe handling are agreed separately. Conversion lifts aren’t guaranteed.",
+      "prepare": [
+        "Your website, audience, offer and main conversion goal",
+        "Priority pages, available content, known pain points and analytics",
+        "Brand assets, integrations, budget and timeline; for email: platform, template types and priority email clients"
+      ],
+      "related": [
+        "web-hosting",
+        "seo-and-search"
+      ],
+      "source": "https://digitalrhino.co.za/website-design/",
+      "specialisms": [
+        [
+          "Marketing & SaaS websites",
+          "A coherent multi-page site with brand-aligned layouts, clear benefits and a practical path to enquiry."
+        ],
+        [
+          "Portfolio & personal websites",
+          "Positioning, case-study structure and a site that helps people understand your work and get in touch."
+        ],
+        [
+          "HTML email design & development",
+          "Brand-aligned newsletters, campaign emails and transactional templates, designed for mobile and built in HTML with email-safe layouts, inline styles and useful text fallbacks. Compatibility checks for agreed email clients and platform handover are scoped with the project."
+        ],
+        [
+          "Launch checks & handover",
+          "Check metadata, links, images, forms and agreed provider connections before launch. Coordinate deployment and HTTPS with hosting setup, then hand over access, documentation and ongoing support responsibilities."
+        ]
+      ],
+      "seoTitle": "Website Design Company in Johannesburg",
+      "seoDescription": "Website design and development in Johannesburg: responsive business websites with forms, bookings and integrations.",
+      "work": [
+        "snb",
+        "nerdma",
+        "addmoredigital"
+      ],
+      "fit": {
+        "good": [
+          "You need a professional website that explains what you do and turns visitors into enquiries",
+          "You want design and development handled by the same person",
+          "You want to update content yourself after launch"
+        ],
+        "notFor": [
+          "You only need a quick template with no design input",
+          "You need a website live within a few days",
+          "You want a large enterprise portal with dozens of integrations in one go"
+        ]
+      },
+      "testimonial": "Nerdma"
+    },
+    {
+      "slug": "ux-ui-design",
+      "group": "web",
+      "title": "UX/UI Design & Audit",
+      "icon": "eye",
+      "summary": "Research-led interface design and usability audits for websites, apps and platforms.",
+      "intro": "If people need instructions, the design is talking — badly. I find where users get stuck and design screens your developers can build.",
+      "tags": [
+        "UX audit",
+        "Wireframes",
+        "UI design"
+      ],
+      "features": [
+        [
+          "UX audit & heuristic review",
+          "A structured review of your site or app against usability principles, with prioritised, practical fixes."
+        ],
+        [
+          "User journeys & flows",
+          "Mapping key tasks end to end so sign-up, checkout or booking feel simple."
+        ],
+        [
+          "Wireframes & prototypes",
+          "Low- and high-fidelity layouts and clickable prototypes to test ideas before development."
+        ],
+        [
+          "UI design",
+          "Polished, accessible screens in your brand, designed for mobile and desktop."
+        ],
+        [
+          "Design systems",
+          "Reusable components, colours, type and spacing rules that keep products consistent."
+        ],
+        [
+          "Developer handover",
+          "Annotated Figma files, states and specs so the build matches the design."
+        ]
+      ],
+      "note": "Screens, research depth and revisions are agreed upfront. External research participants and testing tools are quoted separately.",
+      "prepare": [
+        "Your product, its users and the main tasks they need to complete",
+        "Existing designs, analytics or customer feedback you already have",
+        "Platforms, deadline, budget and who will build it"
+      ],
+      "related": [
+        "website-design",
+        "business-systems"
+      ],
+      "seoTitle": "UX/UI Design & UX Audits for Websites and Apps",
+      "seoDescription": "UX/UI design and usability audits in South Africa: journeys, wireframes, prototypes and design systems.",
+      "work": [
+        "prodops",
+        "foodiezone",
+        "sesyme"
+      ],
+      "fit": {
+        "good": [
+          "Your website or app works, but users drop off, get confused or contact support often",
+          "You are planning a new product and want journeys and screens designed before development",
+          "You need a design system so your product stays consistent as it grows"
+        ],
+        "notFor": [
+          "You only want a visual refresh with no change to how things work",
+          "You cannot share analytics, feedback or access to the product",
+          "You need large-scale academic user research"
+        ]
+      },
+      "testimonial": "Nerdma"
+    },
+    {
+      "slug": "ecommerce",
+      "group": "web",
+      "title": "Ecommerce",
+      "icon": "bag",
+      "summary": "Online stores for South African businesses, with a smooth journey from product to checkout.",
+      "intro": "A store has one job: get people from “ooh, nice” to “paid”. I build it, connect payments, delivery and email, and test every step.",
+      "tags": [
+        "Product discovery",
+        "Payments",
+        "Orders"
+      ],
+      "features": [
+        [
+          "Product discovery",
+          "Useful categories, product information and options that make browsing straightforward. Clarify product benefits, audience and the reasons to choose your offer."
+        ],
+        [
+          "Mobile shopping",
+          "Responsive product, navigation and cart layouts for shoppers on any screen."
+        ],
+        [
+          "Checkout & payments",
+          "Build a clear checkout flow and connect a suitable external payment gateway. Configure supported settings and test the payment journey; provider approval and account verification remain with the provider."
+        ],
+        [
+          "Orders & delivery",
+          "Configure stock, order notifications and delivery rules, and connect supported courier or fulfilment services around how you handle purchases."
+        ],
+        [
+          "Search foundations",
+          "Descriptive product and category pages with logical headings and internal links."
+        ],
+        [
+          "Connected operations",
+          "Scope courier, accounting or stock integrations around available interfaces."
+        ]
+      ],
+      "note": "Providers, integrations and support are agreed in the scope. Payments and couriers come from the chosen providers, with their own fees. Sales aren’t guaranteed.",
+      "prepare": [
+        "Your products, catalogue size and current store",
+        "Customer locations, payment and delivery needs",
+        "Existing tools, budget and launch goals"
+      ],
+      "related": [
+        "web-hosting",
+        "workflow-automation"
+      ],
+      "source": "https://digitalrhino.co.za/ecommerce-website-development/",
+      "specialisms": [
+        [
+          "Product & marketplace content",
+          "Structure titles, benefits and product information for your store or existing Amazon listings. Plan listing imagery, simple graphics and A+ content direction within an agreed scope."
+        ],
+        [
+          "Offer & competitor review",
+          "Review competing offers and customer questions to strengthen positioning and the path from browsing to purchase."
+        ],
+        [
+          "Storefront & conversion review",
+          "Use available sales, traffic and conversion data to prioritise catalogue, content and storefront improvements. Inventory or account work is separately agreed."
+        ]
+      ],
+      "seoTitle": "Ecommerce Website Design & Online Stores in SA",
+      "seoDescription": "Online stores for South African businesses: catalogues, mobile checkout, payment gateways and order notifications.",
+      "testimonial": "FoodieZone",
+      "work": [
+        "foodiezone",
+        "sk-finds",
+        "heritagebites"
+      ],
+      "fit": {
+        "good": [
+          "You want customers to browse, pay and order online without messaging you",
+          "You sell physical products, food or services with clear prices",
+          "You want to manage products, stock and orders yourself"
+        ],
+        "notFor": [
+          "You need a marketplace with thousands of sellers on day one",
+          "You have not decided what you will sell or how you will deliver it",
+          "You want a store with no payment gateway or delivery plan"
+        ]
+      }
+    },
+    {
+      "slug": "business-systems",
+      "group": "systems",
+      "title": "Business Systems",
+      "icon": "grid",
+      "summary": "Custom business systems, tools, portals and dashboards built around South African operations.",
+      "intro": "Running on spreadsheets, sticky notes and memory? Let’s talk. I build tools, portals and dashboards around how you work.",
+      "tags": [
+        "Custom tools",
+        "Portals",
+        "Dashboards"
+      ],
+      "features": [
+        [
+          "Sales & customers",
+          "Customer records, leads, quotations and follow-ups tailored to your sales process."
+        ],
+        [
+          "Jobs & operations",
+          "Job cards, scheduling, bookings and project tracking for day-to-day coordination. Include field-team task flows and service handovers where needed."
+        ],
+        [
+          "Stock & assets",
+          "Inventory, supplier information, purchasing and equipment records."
+        ],
+        [
+          "People & admin",
+          "Internal forms, onboarding, requests and approvals with role-appropriate access. Map who owns each step so work does not get lost between teams."
+        ],
+        [
+          "Self-service portals",
+          "Customer, supplier or staff access to relevant requests, information and updates."
+        ],
+        [
+          "Reports & integrations",
+          "Useful dashboards and connections to existing tools where interfaces allow."
+        ]
+      ],
+      "note": "These are possible modules, not a fixed package. Requirements, permissions, data migration and support are scoped first.",
+      "prepare": [
+        "Your users, daily tasks and biggest bottlenecks",
+        "Existing tools, data and access requirements",
+        "Priorities, budget and rollout needs"
+      ],
+      "related": [
+        "workflow-automation",
+        "ai-assistants"
+      ],
+      "source": "https://digitalrhino.co.za/business-systems/",
+      "seoTitle": "Custom Business Systems, Portals & Dashboards",
+      "seoDescription": "Custom business systems in South Africa: internal tools, client portals and dashboards that replace spreadsheets.",
+      "testimonial": "FoodieZone",
+      "work": [
+        "onescreen-business",
+        "prodops"
+      ],
+      "fit": {
+        "good": [
+          "Spreadsheets, paper or messages are slowing your team down",
+          "You need a custom portal, dashboard or booking system that fits how you work",
+          "You want one system your team actually uses"
+        ],
+        "notFor": [
+          "Off-the-shelf software already does everything you need",
+          "You need a full ERP replacement for a large enterprise",
+          "The process itself has not been agreed inside your business yet"
+        ]
+      }
+    },
+    {
+      "slug": "workflow-automation",
+      "group": "systems",
+      "title": "Workflow Automation & AI",
+      "icon": "flow",
+      "summary": "Workflow automation and practical AI that cut repetitive work for South African businesses.",
+      "intro": "Copy, paste, repeat isn’t a job description. I connect your tools so repeat tasks run themselves — with checks so nothing slips.",
+      "tags": [
+        "Connected tools",
+        "Less admin",
+        "Human oversight"
+      ],
+      "features": [
+        [
+          "Leads & follow-ups",
+          "Capture enquiries, update records, assign tasks and trigger reminders."
+        ],
+        [
+          "Orders & operations",
+          "Connect orders, stock changes and notifications using agreed business rules."
+        ],
+        [
+          "Approvals & admin",
+          "Route requests and documents to the right person with status tracking."
+        ],
+        [
+          "Document processing",
+          "Extract or classify information with validation before updating records."
+        ],
+        [
+          "Assisted communication",
+          "Draft replies and summarise conversations for human review."
+        ],
+        [
+          "Data & reporting",
+          "Synchronise records, build reports and flag failed tasks for attention."
+        ]
+      ],
+      "note": "Integrations, permissions, usage costs and monitoring are agreed before rollout. Not every workflow needs AI.",
+      "prepare": [
+        "The repeated task and tools involved",
+        "Approval rules, sensitive data and exceptions",
+        "Expected volume, budget and support needs"
+      ],
+      "related": [
+        "business-systems",
+        "ai-assistants"
+      ],
+      "source": "https://digitalrhino.co.za/workflow-automation/",
+      "seoTitle": "Workflow Automation & Practical AI for Businesses",
+      "seoDescription": "Workflow automation and practical AI in South Africa: connect your tools and cut repetitive admin.",
+      "work": [
+        "onescreen-business",
+        "addmoredigital"
+      ],
+      "fit": {
+        "good": [
+          "Your team repeats the same admin tasks every day",
+          "Information is copied between email, spreadsheets and other tools by hand",
+          "You want approvals and notifications to happen automatically"
+        ],
+        "notFor": [
+          "The process changes every week and has no clear rules",
+          "You want to automate decisions that need human judgement without review",
+          "Your tools have no way to connect (no API, export or integration)"
+        ]
+      }
+    },
+    {
+      "slug": "ai-assistants",
+      "group": "systems",
+      "title": "AI Assistants",
+      "icon": "chat",
+      "summary": "AI assistants that help your customers and team find answers in your approved knowledge.",
+      "intro": "An assistant that answers from your approved info, any hour, no coffee needed — with clear limits and a quick route to a real person.",
+      "tags": [
+        "Useful answers",
+        "Your knowledge",
+        "Human handover"
+      ],
+      "features": [
+        [
+          "Customer questions",
+          "Answer common product, service and process questions from approved sources."
+        ],
+        [
+          "Lead qualification",
+          "Collect relevant enquiry details and prepare context for your team."
+        ],
+        [
+          "Internal knowledge",
+          "Help staff find guidance they are authorised to access."
+        ],
+        [
+          "Team assistance",
+          "Summarise information, prepare drafts and guide routine tasks with review."
+        ],
+        [
+          "Connected actions",
+          "Scope bookings, status lookups or handovers through available integrations."
+        ],
+        [
+          "Testing & boundaries",
+          "Test representative questions, define limits and provide a human escalation path."
+        ]
+      ],
+      "note": "AI models and infrastructure come from the selected providers. Usage fees, sources and review are agreed before rollout. AI can make mistakes, so human oversight stays in.",
+      "prepare": [
+        "Who needs help and what they ask",
+        "Knowledge sources, access rules and handover contact",
+        "Integrations, expected usage and review needs"
+      ],
+      "related": [
+        "business-systems",
+        "ai-data-engineering"
+      ],
+      "source": "https://digitalrhino.co.za/ai-assistants-chatbots/",
+      "seoTitle": "AI Assistants & Chatbots for Business in SA",
+      "seoDescription": "AI assistants and chatbots for South African businesses that answer from your knowledge and hand over to people.",
+      "work": [
+        "onescreen-business",
+        "lawmania",
+        "ai-lifeos"
+      ],
+      "fit": {
+        "good": [
+          "You answer the same customer or staff questions over and over",
+          "You have approved documents, FAQs or policies the assistant can learn from",
+          "You want people to be able to reach a human when needed"
+        ],
+        "notFor": [
+          "You want an assistant to give legal, medical or financial advice without review",
+          "There is no approved information for it to answer from",
+          "You expect AI to replace your whole support team immediately"
+        ]
+      }
+    },
+    {
+      "slug": "ai-data-engineering",
+      "group": "systems",
+      "title": "AI & Data Engineering",
+      "icon": "data",
+      "summary": "Data pipelines, dashboards, cloud backends and custom AI features, built to be secure and maintainable.",
+      "intro": "Good AI starts with good data. With my backend and AI Guru, I build the pipelines, databases, APIs and cloud behind secure, measurable AI features.",
+      "tags": [
+        "Data pipelines",
+        "Dashboards",
+        "Generative AI"
+      ],
+      "features": [
+        [
+          "Data pipelines & integration",
+          "Moving and cleaning data between your systems on a reliable schedule."
+        ],
+        [
+          "Dashboards & reporting",
+          "Clear dashboards that turn operational data into decisions."
+        ],
+        [
+          "Backend & API development",
+          "Secure databases, APIs and server-side logic for web and mobile products."
+        ],
+        [
+          "Cloud architecture",
+          "Setup and cost-aware configuration on AWS, Azure or Google Cloud."
+        ],
+        [
+          "Generative AI & RAG",
+          "AI features that answer from your own documents and data, with sources."
+        ],
+        [
+          "Machine learning models",
+          "Forecasting, classification and anomaly detection, evaluated before use."
+        ]
+      ],
+      "note": "Data access, security and success measures are agreed upfront. Cloud and AI fees are billed by the providers. Personal info follows POPIA.",
+      "prepare": [
+        "The decision or process you want to improve",
+        "Where your data lives today and who owns it",
+        "Security or compliance requirements, timeline and budget"
+      ],
+      "related": [
+        "ai-assistants",
+        "business-systems"
+      ],
+      "seoTitle": "AI & Data Engineering: Pipelines & Dashboards",
+      "seoDescription": "AI and data engineering in South Africa: data pipelines, backend APIs, cloud, generative AI, RAG and machine learning.",
+      "work": [
+        "onescreen-business",
+        "ai-lifeos"
+      ],
+      "fit": {
+        "good": [
+          "Your data is spread across systems and nobody trusts the reports",
+          "You want dashboards, pipelines or a backend built properly",
+          "You want AI features grounded in your own data, with measurable results"
+        ],
+        "notFor": [
+          "You do not yet have access to the data you want to use",
+          "You need a research lab to invent a brand-new AI model",
+          "You want results without agreeing how success will be measured"
+        ]
+      }
+    },
+    {
+      "slug": "graphic-design",
+      "group": "growth",
+      "title": "Graphic Design",
+      "icon": "pen",
+      "summary": "Professional graphic design for social media, marketing, print and digital.",
+      "intro": "Design that makes your message clear — on a feed, a flyer or a pitch deck. Social graphics, print, presentations and illustrations, all on-brand.",
+      "tags": [
+        "Social & digital",
+        "Marketing & print",
+        "Illustration"
+      ],
+      "features": [
+        [
+          "Logo design & refreshes",
+          "A new logo concept or a careful refresh of your existing mark, delivered in every format you need."
+        ],
+        [
+          "Social media graphics",
+          "Posts, stories, adverts and reusable templates, designed in the sizes each platform needs."
+        ],
+        [
+          "Marketing & print materials",
+          "Flyers, posters, brochures, menus and business cards, prepared as print-ready files to your printer’s specifications."
+        ],
+        [
+          "Presentations & documents",
+          "Pitch decks, company profiles, proposals and reports, laid out clearly and on brand."
+        ],
+        [
+          "Illustration & custom graphics",
+          "Icons, infographics and custom illustrations that explain an idea or give your brand character."
+        ],
+        [
+          "Web & digital assets",
+          "Website banners, email headers, digital adverts and image adaptations across formats."
+        ]
+      ],
+      "note": "Concepts, revisions, formats and usage rights are agreed upfront. Printing and photo shoots aren’t included; I supply print-ready files.",
+      "prepare": [
+        "Your message, audience and where the design will be used",
+        "Existing logo, colours, images and final copy",
+        "Deliverables, sizes, budget and deadline"
+      ],
+      "related": [
+        "brand-identity",
+        "website-design"
+      ],
+      "source": "https://digitalrhino.co.za/graphic-design/",
+      "seoTitle": "Graphic Design: Social Media, Print & Digital",
+      "seoDescription": "Graphic design in South Africa: social media graphics, flyers, brochures, presentations and print-ready files.",
+      "fit": {
+        "good": [
+          "You need social posts, adverts or marketing materials that look professional and consistent",
+          "You need print-ready flyers, brochures, menus or business cards",
+          "You want presentations, company profiles or custom illustrations designed properly"
+        ],
+        "notFor": [
+          "You need a full rebrand or brand strategy — see Brand Identity",
+          "You need animation or video — see Motion Design & Animation",
+          "You need printing done — I prepare print-ready files"
+        ]
+      }
+    },
+    {
+      "slug": "brand-identity",
+      "group": "growth",
+      "title": "Brand Identity",
+      "icon": "brand",
+      "summary": "Logos, visual identity systems, brand guidelines and pitch decks that work together.",
+      "intro": "A brand is more than a logo, like a person is more than a haircut. I shape your logo, colour and type, and document how to use them.",
+      "tags": [
+        "Logo design",
+        "Brand guidelines",
+        "Pitch decks"
+      ],
+      "features": [
+        [
+          "Brand discovery",
+          "Your audience, competitors, values and personality distilled into a clear creative direction."
+        ],
+        [
+          "Logo & marks",
+          "A primary logo with secondary versions and icons that work from favicon to billboard."
+        ],
+        [
+          "Colour & typography system",
+          "A palette and type hierarchy chosen for character, legibility and accessibility."
+        ],
+        [
+          "Brand guidelines",
+          "A practical guide showing how to use the identity correctly across digital and print."
+        ],
+        [
+          "Pitch decks & presentations",
+          "Investor, sales and company presentations designed in your identity with editable templates."
+        ],
+        [
+          "Brand assets & templates",
+          "Social templates, stationery and document layouts ready for everyday use."
+        ]
+      ],
+      "note": "Concepts, revisions, formats and usage rights are agreed upfront. Trademark registration, printing and paid fonts or stock are excluded.",
+      "prepare": [
+        "What your business does, who it serves and what makes it different",
+        "Brands you admire, competitors and any existing assets",
+        "Where the brand will be used, timeline and budget"
+      ],
+      "related": [
+        "graphic-design",
+        "motion-animation"
+      ],
+      "seoTitle": "Brand Identity Design, Logos & Pitch Decks",
+      "seoDescription": "Brand identity design in South Africa: logos, colour and type systems, brand guidelines and templates.",
+      "fit": {
+        "good": [
+          "You are launching a new business or product and need a recognisable look",
+          "Your current brand feels inconsistent or outdated",
+          "You need a pitch deck or presentation that matches your brand"
+        ],
+        "notFor": [
+          "You only need a quick logo with no guidelines",
+          "You need a trademark search or registration — I work alongside your attorney",
+          "You want a large multi-brand architecture for a corporate group"
+        ]
+      }
+    },
+    {
+      "slug": "motion-animation",
+      "group": "growth",
+      "title": "Motion Design & Animation",
+      "icon": "motion",
+      "summary": "Animated explainers, motion graphics and social video that make ideas easy to follow.",
+      "intro": "People scroll past paragraphs; they stop for movement. Explainer videos, motion graphics and animation — from script to final render.",
+      "tags": [
+        "Explainer videos",
+        "Motion graphics",
+        "Social video"
+      ],
+      "features": [
+        [
+          "Script & storyboard",
+          "A clear message and scene-by-scene plan agreed before any animation starts."
+        ],
+        [
+          "Animated explainers",
+          "2D explainer videos that show how a product, service or process works."
+        ],
+        [
+          "Motion graphics",
+          "Animated logos, titles, lower thirds and infographics in your brand."
+        ],
+        [
+          "Social & ad video",
+          "Short, looping and captioned clips sized for each platform."
+        ],
+        [
+          "Training & eLearning animation",
+          "Animated learning content and interactive modules that help people remember."
+        ],
+        [
+          "Website & product animation",
+          "Lightweight animated illustrations and micro-interactions for websites and apps."
+        ]
+      ],
+      "note": "Length, style, revisions and formats are agreed upfront. Filming, voice talent and paid music or stock are quoted separately.",
+      "prepare": [
+        "The message, audience and where the video will be shown",
+        "Your brand assets, script ideas or reference videos you like",
+        "Length, deadline and budget"
+      ],
+      "related": [
+        "brand-identity",
+        "graphic-design"
+      ],
+      "seoTitle": "Motion Design & Animated Explainer Videos",
+      "seoDescription": "Motion design and animation in South Africa: explainer videos, motion graphics, social video and logo animation.",
+      "fit": {
+        "good": [
+          "You need an explainer video for a product, service or process",
+          "You want animated social content or a logo animation",
+          "You need animated training or eLearning content"
+        ],
+        "notFor": [
+          "You need live-action filming or a full production crew",
+          "You need a feature-length film or broadcast commercial",
+          "You have no message or script direction yet and need it tomorrow"
+        ]
+      }
+    },
+    {
+      "slug": "seo-and-search",
+      "group": "growth",
+      "title": "SEO & Search",
+      "icon": "search",
+      "summary": "SEO that helps relevant South African customers find your business.",
+      "intro": "Page five of Google is a great hiding place. I fix the technical and content issues that help the right customers find you — and measure it.",
+      "tags": [
+        "Technical SEO",
+        "Content",
+        "Measurement"
+      ],
+      "features": [
+        [
+          "Website review",
+          "Find structural, technical and content issues that may limit discoverability."
+        ],
+        [
+          "Search intent",
+          "Research relevant terms and questions for your services and target markets. Review competing offers and customer language to focus on relevant intent, not just traffic."
+        ],
+        [
+          "On-page improvements",
+          "Refine titles, headings, internal links and page content."
+        ],
+        [
+          "Technical foundations",
+          "Review indexing, crawlability, redirects, canonicals and performance priorities."
+        ],
+        [
+          "Content planning",
+          "Plan useful service pages and supporting topics based on real customer questions. Align product information and brand messages across your website and existing marketplace listings where agreed."
+        ],
+        [
+          "Measurement & review",
+          "Review visibility, relevant traffic and tracked enquiries to guide further work."
+        ]
+      ],
+      "note": "SEO is ongoing work, not a promise of first place. Priorities and reporting are agreed around your goals.",
+      "prepare": [
+        "Your website, key services and target locations",
+        "Available search data and known site issues",
+        "Content resources, budget and reporting needs"
+      ],
+      "related": [
+        "website-design",
+        "google-ads"
+      ],
+      "source": "https://digitalrhino.co.za/seo-and-search/",
+      "seoTitle": "SEO Services in Johannesburg & South Africa",
+      "seoDescription": "SEO in South Africa: technical SEO, page structure and content that helps the right customers find you on Google.",
+      "work": [
+        "addmoredigital",
+        "africa-cuisine"
+      ],
+      "fit": {
+        "good": [
+          "Your website exists but people cannot find it on Google",
+          "You want strong technical foundations before investing in content or ads",
+          "You want to appear in local searches and AI answers"
+        ],
+        "notFor": [
+          "You want guaranteed first-page rankings by a date — nobody can promise that",
+          "You want shortcuts like bought links that put your site at risk",
+          "You will not be able to update or add content over time"
+        ]
+      }
+    },
+    {
+      "slug": "google-ads",
+      "group": "growth",
+      "title": "Google Ads",
+      "icon": "target",
+      "summary": "Focused Google Ads campaigns in South Africa with clear enquiry and sales goals.",
+      "intro": "Clicks are nice; enquiries pay the bills. I build focused campaigns and improve them using real conversion data, not clicks alone.",
+      "tags": [
+        "Targeting",
+        "Ad creative",
+        "Conversion tracking"
+      ],
+      "features": [
+        [
+          "Campaign planning",
+          "Define your offer, audience, target locations and goals. Clarify positioning and practical customer-acquisition priorities before spending."
+        ],
+        [
+          "Keyword targeting",
+          "Research relevant searches and exclude unsuitable terms with negative keywords."
+        ],
+        [
+          "Ads & assets",
+          "Write clear messages and prepare supporting assets around your offer."
+        ],
+        [
+          "Landing page alignment",
+          "Check the destination page matches the advert and makes the next step easy."
+        ],
+        [
+          "Conversion measurement",
+          "Plan enquiry or sales tracking with appropriate consent arrangements."
+        ],
+        [
+          "Ongoing optimisation",
+          "Review search terms, budgets and results to refine campaign priorities."
+        ]
+      ],
+      "note": "Ad spend and management fees are separate. Results depend on your market, offer and budget; leads aren’t guaranteed.",
+      "prepare": [
+        "Your offer, audience and customer locations",
+        "Website, existing campaigns and conversion goals",
+        "Ad budget, management scope and reporting needs"
+      ],
+      "related": [
+        "website-design",
+        "seo-and-search"
+      ],
+      "source": "https://digitalrhino.co.za/google-ad-campaigns/",
+      "seoTitle": "Google Ads Management in South Africa",
+      "seoDescription": "Google Ads management in South Africa: focused campaigns, conversion tracking and ongoing optimisation.",
+      "fit": {
+        "good": [
+          "You have a clear offer and want enquiries or sales quickly",
+          "You can track what an enquiry or sale is worth",
+          "You want campaigns set up with tracking from the start"
+        ],
+        "notFor": [
+          "You have no website or landing page to send people to",
+          "You have no budget for ad spend in addition to management",
+          "You expect results without tracking or testing"
+        ]
+      }
+    }
+  ]
+}
