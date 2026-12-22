@@ -1,14 +1,16 @@
-import { createEngine, isState, OPERATIONS, FIELD_TYPES, sampleBody, openApi } from './engine.js';
+import { blackoutTest, twoTills, SIGNALS, ORDERS } from './lab.js';
+import { createEngine, isState, upgradeState, OPERATIONS, FIELD_TYPES, sampleBody, openApi } from './engine.js';
 
 const serverMode = document.querySelector('meta[name="relay-mode"]').content === 'server';
 const STORE = 'lularelay-state-1';
 const app = document.getElementById('app'), toastBox = document.getElementById('toast');
-let state, token = serverMode ? sessionStorage.getItem('lularelay-admin') || '' : '', secretNotice = null, consoleKey = '', consoleDraft = null, consoleResult = null, checkResult = null, checking = false, draft = null, recordsFor = null;
+let state, token = serverMode ? sessionStorage.getItem('lularelay-admin') || '' : '', secretNotice = null, consoleKey = '', consoleDraft = null, consoleResult = null, checkResult = null, checking = false, draft = null, recordsFor = null, historyFor = null;
 
 /* ---------- transport: the same calls reach the Node server or the in-page engine ---------- */
 let engine = null;
 if (!serverMode) {
   let stored; try { stored = JSON.parse(localStorage.getItem(STORE)) || undefined; } catch { stored = undefined; }
+  stored = upgradeState(stored);
   if (!isState(stored)) stored = undefined;
   engine = createEngine({ state: stored, save: () => { try { localStorage.setItem(STORE, JSON.stringify(engine.exportState())); } catch { toast('Browser storage is unavailable, so changes last until you close this tab.'); } } });
 }
@@ -23,8 +25,8 @@ async function admin(action, payload) {
   state = result.state;
   return result;
 }
-async function call(method, path, { key, body } = {}) {
-  const url = state.settings.basePath + path, headers = { ...(key ? { Authorization: 'Bearer ' + key } : {}), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) }, started = performance.now();
+async function call(method, path, { key, body, idempotency } = {}) {
+  const url = state.settings.basePath + path, headers = { ...(key ? { Authorization: 'Bearer ' + key } : {}), ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}), ...(idempotency ? { 'Idempotency-Key': idempotency } : {}) }, started = performance.now();
   if (engine) { const result = await engine.handle({ method, url, headers, body, ip: 'browser' }); return { ...result, ms: Math.round(performance.now() - started) }; }
   const response = await fetch(url, { method, headers, body }), text = await response.text();
   let parsed = null; if (text) try { parsed = JSON.parse(text); } catch { parsed = text; }
@@ -65,6 +67,54 @@ const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 async function copy(text) { try { await navigator.clipboard.writeText(text); toast('Copied.'); } catch { toast('Copying is blocked here. Select the text and copy it.'); } }
 function download(name, value) { const url = URL.createObjectURL(new Blob([JSON.stringify(value, null, 2)], { type: 'application/json' })), link = el('a', { href: url, download: name }); document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
 
+/* ---------- live demos ---------- */
+const rand = value => 'R' + Math.round(value).toLocaleString('en-ZA').replace(/\u00a0/g, ' ');
+const lab = { signal: 'outage', run: 0, result: null, running: false }, CELL = { none: 'Not placed yet', waiting: 'Waiting to send', saved: 'Saved once', double: 'Saved more than once', lost: 'Lost' };
+function paintLab() {
+  const result = lab.result;
+  for (const side of ['plain', 'relay']) {
+    const cells = result?.[side].cells || Array(ORDERS).fill('none'), count = state => cells.filter(cell => cell === state).length, root = document.getElementById('lab-' + side);
+    if (!root) return;
+    [...root.querySelectorAll('.cell')].forEach((cell, index) => { if (cell.dataset.state !== cells[index]) { cell.dataset.state = cells[index]; cell.title = `Order ${index + 1}: ${CELL[cells[index]]}`; } });
+    const wrong = count('lost') + count('double');
+    root.querySelector('.verdict').textContent = !result ? 'Ready' : !result.done ? `${count('saved') + count('double')} of ${ORDERS} reached the shop` : wrong ? [count('lost') && plural(count('lost'), 'order') + ' lost', count('double') && plural(count('double'), 'order') + ' recorded twice'].filter(Boolean).join(', ') : `All ${ORDERS} orders arrived once`;
+    root.querySelector('.verdict').className = 'verdict ' + (result?.done ? wrong ? 'bad' : 'good' : '');
+    root.querySelector('.money').textContent = !result ? ' ' : result.done ? (result[side].total === result.expected ? `Takings match: ${rand(result.expected)}` : `Takings show ${rand(result[side].total)}, should be ${rand(result.expected)}`) : side === 'relay' && result.relay.pending ? plural(result.relay.pending, 'change') + ' safe on the device' : ' ';
+  }
+  const signal = document.getElementById('lab-signal');
+  signal.textContent = !result ? '' : result.done ? 'Finished' : result.down ? 'No signal' : lab.signal === 'good' ? 'Signal good' : 'Signal patchy'; signal.className = 'signal' + (result?.down ? ' down' : '');
+}
+async function startLab() {
+  const run = ++lab.run; lab.running = true; lab.result = null; render();
+  await blackoutTest({ signal: lab.signal, speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1, cancelled: () => lab.run !== run, onProgress: result => { if (lab.run === run) { lab.result = result; paintLab(); } } });
+  if (lab.run === run) { lab.running = false; if (tabNow() === 'lab') { document.getElementById('lab-start')?.replaceChildren('Run it again'); paintLab(); } }
+}
+let tills = null, tillsBusy = false;
+function openTills() { tills = twoTills(() => { if (tabNow() === 'tills') paintTills(); }); }
+const tillAction = action => async () => { if (tillsBusy) return; tillsBusy = true; try { await action(); } finally { tillsBusy = false; paintTills(); } };
+const money = value => 'R' + Number(value).toFixed(2);
+function tillPanel(till) {
+  const products = till.relay.list('products'), issue = till.relay.issues[0], pending = till.relay.pending;
+  return el('section', { className: 'till' + (till.online ? '' : ' offline'), 'aria-label': till.name },
+    el('div', { className: 'row between' }, el('h2', {}, till.name), button(till.online ? 'Turn signal off' : 'Turn signal on', tillAction(() => tills.signal(till, !till.online)), 'small', { 'data-focus': till.name + '-signal' })),
+    el('p', { className: 'hint' }, till.online ? 'Connected' : pending ? `No signal. ${plural(pending, 'change')} saved here` : 'No signal. Keep selling'),
+    issue && el('div', { className: 'clash' }, issue.conflict ? [el('strong', {}, `Both tills changed the ${till.relay.get('products', issue.change.id)?.name || 'same'} price`), el('div', { className: 'row' }, issue.details.map(item => [button('Use ' + money(item.yours), tillAction(() => tills.resolve(till, issue.id, 'mine')), 'small primary'), button('Keep ' + money(item.current), tillAction(() => tills.resolve(till, issue.id, 'theirs')), 'small')]))] : [el('strong', {}, issue.change.body?.stock ? 'The other till sold the last one' : issue.message), el('div', { className: 'row' }, button('Remove this change', tillAction(() => tills.resolve(till, issue.id, 'theirs')), 'small'))]),
+    products.map(product => el('div', { className: 'product' }, el('div', {}, el('strong', {}, product.name), el('span', { className: 'hint' }, `${product.stock} left`)),
+      el('div', { className: 'row' }, el('span', { className: 'price' }, money(product.price)), button('+R1', tillAction(() => tills.price(till, product.id, Number((product.price + 1).toFixed(2)))), 'small', { 'aria-label': `Raise ${product.name} by R1 on ${till.name}`, 'data-focus': till.name + product.id + 'up' }), button('Sell one', tillAction(() => tills.sell(till, product.id)), 'small primary', { 'aria-label': `Sell one ${product.name} on ${till.name}`, disabled: product.stock < 1, 'data-focus': till.name + product.id + 'sell' })))));
+}
+function paintTills() {
+  const root = document.getElementById('tills'); if (!root) return;
+  const focus = document.activeElement?.dataset?.focus, shop = tills.shop();
+  root.replaceChildren(tillPanel(tills.tills[0]), el('section', { className: 'till shop', 'aria-label': 'Shop records' }, el('h2', {}, 'Shop records'), el('p', { className: 'hint' }, `${plural(shop.orders.length, 'sale')}, ${money(shop.orders.reduce((sum, row) => sum + row.total, 0))}`), shop.products.map(product => el('div', { className: 'product' }, el('div', {}, el('strong', {}, product.name), el('span', { className: 'hint' }, `${product.stock} left`)), el('span', { className: 'price' }, money(product.price))))), tillPanel(tills.tills[1]));
+  if (focus) root.querySelector(`[data-focus="${CSS.escape(focus)}"]`)?.focus();
+}
+async function showMe() {
+  tills.stop(); openTills(); await tills.ready; paintTills();
+  const [a, b] = tills.tills, steps = [() => tills.signal(a, false), () => tills.signal(b, false), () => tills.sell(a, 'prd_bread'), () => tills.sell(a, 'prd_bread'), () => tills.sell(b, 'prd_bread'), () => tills.price(a, 'prd_bread', 19.5), () => tills.price(b, 'prd_bread', 20.5), () => tills.price(b, 'prd_milk', 22.99), () => tills.signal(a, true), () => tills.signal(b, true)];
+  const mine = tills;
+  for (const step of steps) { await new Promise(resolve => setTimeout(resolve, 650)); if (tills !== mine || tabNow() !== 'tills') return; await step(); }
+}
+
 /* ---------- views ---------- */
 function secretPanel() {
   if (!secretNotice) return null;
@@ -88,6 +138,12 @@ async function runCheck() {
     if (resource.methods.create.auth === 'key') await run('create', 'Reject a create request without a key', 401, 'POST', path, sampleBody(resource), false);
     if (resource.fields.some(item => item.required)) await run('create', 'Reject a record with missing fields', 422, 'POST', path, {});
     const created = await run('create', 'Create a record', 201, 'POST', path, sampleBody(resource)); id = created?.status === 201 && created.body.id;
+    if (resource.methods.create.enabled) {
+        const once = 'check-' + Math.random().toString(36).slice(2) + Date.now(), body = JSON.stringify(sampleBody(resource)), first = await call('POST', path, { key, body, idempotency: once }), second = await call('POST', path, { key, body, idempotency: once });
+        const same = first.status === 201 && first.body.id === second.body?.id;
+        step('Send the same order twice, save it once', same, same ? 'one record' : 'saved twice');
+        if (first.status === 201 && resource.methods.delete.enabled) await call('DELETE', `${path}/${first.body.id}`, { key });
+      }
     if (id) {
       await run('get', 'Read it back', 200, 'GET', `${path}/${id}`);
       await run('update', 'Update it', 200, 'PATCH', `${path}/${id}`, sampleBody(resource));
@@ -103,6 +159,43 @@ async function runCheck() {
   }
 }
 const views = {
+  lab() {
+    const side = (id, title, text) => el('section', { className: 'side-by', id: 'lab-' + id }, el('h2', {}, title), el('p', { className: 'hint' }, text), el('div', { className: 'cells', role: 'img', 'aria-label': title + ': one square for each order' }, Array.from({ length: ORDERS }, () => el('span', { className: 'cell', 'data-state': 'none' }))), el('p', { className: 'verdict' }), el('p', { className: 'money hint' }));
+    queueMicrotask(paintLab);
+    return [el('div', { className: 'lead' }, el('h1', {}, 'The signal drops. The sale doesn’t.'), el('p', {}, `When a connection fails mid-sale, many apps lose the order or record it twice. Send ${ORDERS} orders through the same bad signal and compare.`)),
+      el('div', { className: 'row labbar' }, el('fieldset', { className: 'choice' }, el('legend', { className: 'sr' }, 'Connection'), Object.entries(SIGNALS).map(([id, { label }]) => el('label', {}, el('input', { type: 'radio', name: 'signal', checked: lab.signal === id, onchange: () => { lab.signal = id; startLab(); } }), el('span', {}, label)))), el('button', { type: 'button', id: 'lab-start', className: 'primary', onclick: startLab }, lab.running ? 'Start again' : lab.result ? 'Run it again' : 'Run the test'), el('span', { id: 'lab-signal', className: 'signal' })),
+      el('div', { className: 'split' }, side('plain', 'Ordinary app', 'Tries three times, then shows an error.'), side('relay', 'With LulaRelay', 'Saves on the device, then sends until confirmed.')),
+      el('ul', { className: 'key' }, ['saved', 'waiting', 'double', 'lost'].map(state => el('li', {}, el('span', { className: 'cell', 'data-state': state }), CELL[state]))),
+      el('section', { className: 'block' }, el('h2', {}, 'Is this a fair test?'), el('p', { className: 'hint measure' }, 'The network is simulated. Everything else is the real LulaRelay code. Both sides use the same server and get the same failures: some requests never arrive, and some are saved but the reply gets lost. That lost reply is what makes an ordinary app send an order twice. An app that already adds its own order references would avoid the doubles.')),
+      el('div', { className: 'row' }, el('a', { className: 'button', href: '#tills' }, 'See two tills work offline'), el('a', { className: 'button', href: '#connect' }, 'Add it to an app'))];
+  },
+  tills() {
+    if (!tills) openTills();
+    queueMicrotask(paintTills);
+    return [head('Two tills, no signal', 'Turn the signal off, sell on both tills, then reconnect. Sales add up, different edits combine, and you only choose when both changed the same price.', button('Show me', showMe, 'primary'), button('Start over', () => { tills.stop(); openTills(); render(); })), el('div', { id: 'tills' })];
+  },
+  connect() {
+    const url = (serverMode ? location.origin : 'http://localhost:8787') + state.settings.basePath, resource = state.resources[0], number = resource?.fields.find(item => ['number', 'integer'].includes(item.type) && item.name === 'stock') || resource?.fields.find(item => ['number', 'integer'].includes(item.type));
+    const name = resource?.name || 'orders', body = resource ? sampleBody(resource) : { customer: 'Zola' };
+    const code = `import { createRelay } from '${url.replace(state.settings.basePath, '')}/client.js';
+
+const relay = createRelay({ url: '${url}', key: 'YOUR_KEY' });
+
+// Saved on the device straight away, even with no signal
+const item = relay.create('${name}', ${JSON.stringify(body, null, 2)});
+${number ? `
+// Counts from different devices add up
+relay.add('${name}', item.id, '${number.name}', 1);
+` : ''}
+relay.list('${name}');   // works offline
+relay.pending;            // changes still to send
+relay.issues;             // changes that need a person to decide
+relay.subscribe(render);  // your function, called when anything changes`;
+    const row = (title, text) => el('div', {}, el('h3', {}, title), el('p', { className: 'hint' }, text));
+    return [head('Add it to an app', serverMode ? 'Load one file. It works in any modern browser app and has no dependencies.' : 'This needs the LulaRelay server running. The code below uses its default address.', button('Copy code', () => copy(code), 'primary')), el('pre', { tabindex: 0, className: 'code-sample' }, code),
+      el('section', { className: 'block' }, el('h2', {}, 'What it takes care of'), el('div', { className: 'facts' }, row('Nothing is saved twice', 'Each change has its own key. The server remembers it for up to 30 days, so a repeat is recognised and ignored.'), row('Nothing is lost in a drop', 'Changes stay on the device until the server confirms they are saved to disk.'), row('Edits are combined', 'Changes to different fields merge. If two people change the same field, someone gets to choose.'), row('Less data', 'After the first sync, devices download only the records that changed.'))),
+      el('section', { className: 'block' }, el('h2', {}, 'Good to know'), el('p', { className: 'hint measure' }, 'The app’s own page must already be on the device to open without a signal, for example as an installed web app. The key is visible to people using the app, so give each app its own key and revoke it if a device goes missing. Clearing browser data removes changes that have not been sent.'))];
+  },
   overview() {
     const enabled = state.resources.reduce((sum, item) => sum + Object.values(item.methods).filter(method => method.enabled).length, 0), rows = Object.values(state.data).reduce((sum, items) => sum + items.length, 0);
     const passed = checkResult && !checking && checkResult.every(step => step.ok !== false);
@@ -135,7 +228,7 @@ const views = {
       el('form', { className: 'form', onsubmit: attempt(async () => { const made = await admin('createWebhook', { url, events: [...events] }); secretNotice = { title: 'Signing secret for this webhook', secret: made.secret }; }) }, field('Send events to', el('input', { type: 'url', required: true, placeholder: 'https://example.com/hooks', oninput: event => { url = event.target.value; } })),
         el('fieldset', {}, el('legend', {}, 'Events'), el('div', { className: 'row' }, names.map(name => check(name === '*' ? 'Everything' : name, name === '*', event => event.target.checked ? events.add(name) : events.delete(name))))), el('div', {}, el('button', { className: 'primary' }, 'Add webhook'))),
       el('section', { className: 'block' }, el('h2', {}, 'Your webhooks'), state.webhooks.length ? table(['Address', 'Events', 'Status', ''], state.webhooks.map(hook => cells(el('code', {}, hook.url), hook.events.map(event => event === '*' ? 'Everything' : event).join(', '), hook.active ? 'On' : 'Off', el('div', { className: 'row' }, button('Send test', attempt(async () => { const { delivery } = await admin('testWebhook', { id: hook.id }); toast('Test result: ' + delivery.status); }), 'small'), button(hook.active ? 'Turn off' : 'Turn on', attempt(() => admin('toggleWebhook', { id: hook.id })), 'small'), button('Delete', attempt(() => admin('deleteWebhook', { id: hook.id })), 'small danger'))))) : el('p', { className: 'hint' }, 'No webhooks yet.')),
-      state.deliveries.length > 0 && el('section', { className: 'block' }, el('h2', {}, 'Recent deliveries'), table(['Time', 'Event', 'Address', 'Result'], state.deliveries.slice(0, 20).map(item => cells(when(item.at), item.event, el('code', {}, item.url), String(item.status)))))];
+      state.deliveries.length > 0 && el('section', { className: 'block' }, el('h2', {}, 'Recent deliveries'), el('p', { className: 'hint' }, 'A failed delivery is tried six more times over about nine hours.'), table(['Time', 'Event', 'Address', 'Result', ''], state.deliveries.slice(0, 20).map(item => cells(when(item.at), item.event, el('code', {}, item.url), String(item.status), /^(retrying|failed)/.test(item.status) && button('Send now', attempt(async () => { const { delivery } = await admin('retryDelivery', { id: item.id }); toast('Result: ' + delivery.status); }), 'small', { 'aria-label': 'Send ' + item.event + ' now' })))))];
   },
   console() {
     consoleDraft ||= { method: 'GET', path: state.resources[0] ? '/' + state.resources[0].name : '/health', body: '' };
@@ -175,10 +268,18 @@ const views = {
       el('section', { className: 'block' }, el('h2', {}, 'Start over'), el('div', { className: 'row' }, el('p', { className: 'hint' }, 'Restores the sample shop and deletes your resources, records, keys and webhooks.'), button('Reset everything', attempt(async () => { if (!confirm('Reset everything? This cannot be undone.')) return; await admin('reset'); consoleDraft = consoleResult = checkResult = secretNotice = null; consoleKey = ''; toast('Everything was reset.'); }), 'danger')))];
   },
 };
+async function openHistory(resource, id) { const { history } = await admin('recordHistory', { resource, id }); historyFor = { resource, id, history }; }
+function historyView() {
+  const { resource, id, history } = historyFor, live = (state.data[resource] || []).find(row => row.id === id), LABEL = { earlier: 'Earlier version', created: 'Created', updated: 'Changed', deleted: 'Deleted', restored: 'Restored' };
+  return [head('History', `${resource} / ${id}. The last 20 versions are kept.`, button('Back to records', () => { historyFor = null; render(); })),
+    history.length ? table(['Version', 'When', 'What happened', 'Changed by', ''], history.map(entry => cells(String(entry.version), when(entry.at), el('span', {}, LABEL[entry.action], entry.fields.length > 0 && entry.action === 'updated' ? ': ' + entry.fields.map(field => `${field} ${entry.data[field] ?? 'cleared'}`).join(', ') : ''), entry.by || (entry.client ? 'A device' : '—'), entry.version === live?._version ? el('span', { className: 'hint' }, 'Current') : entry.action !== 'deleted' && button('Restore', attempt(async () => { await admin('restoreRecord', { resource, id, version: entry.version }); await openHistory(resource, id); }, 'Record restored.'), 'small', { 'aria-label': 'Restore version ' + entry.version })))) : el('p', { className: 'hint' }, 'This record has not changed since it was added.')];
+}
 function recordsView() {
+  if (historyFor) return historyView();
   const resource = state.resources.find(item => item.name === recordsFor), rows = state.data[resource.name] || [];
-  return [head('Records in ' + resource.name, plural(rows.length, 'record'), button('Back to resources', () => { recordsFor = null; render(); }), button('Add a record', () => { consoleDraft = { method: 'POST', path: '/' + resource.name, body: JSON.stringify(sampleBody(resource), null, 2) }; consoleResult = null; location.hash = 'console'; }, 'primary')),
-    rows.length ? table(['id', ...resource.fields.map(item => item.name), ''], rows.slice(0, 200).map(row => cells(el('code', {}, row.id), ...resource.fields.map(item => row[item.name] === undefined || row[item.name] === null ? '—' : String(row[item.name])), button('Edit in console', () => { const body = Object.fromEntries(resource.fields.filter(item => row[item.name] !== undefined).map(item => [item.name, row[item.name]])); consoleDraft = { method: 'PATCH', path: `/${resource.name}/${row.id}`, body: JSON.stringify(body, null, 2) }; consoleResult = null; location.hash = 'console'; }, 'small', { 'aria-label': 'Edit ' + row.id + ' in console' })))) : el('p', { className: 'hint' }, 'No records yet.')];
+  return [head('Records in ' + resource.name, plural(rows.length, 'record'), button('Back to resources', () => { recordsFor = historyFor = null; render(); }), button('Add a record', () => { consoleDraft = { method: 'POST', path: '/' + resource.name, body: JSON.stringify(sampleBody(resource), null, 2) }; consoleResult = null; location.hash = 'console'; }, 'primary')),
+    rows.length ? table(['id', ...resource.fields.map(item => item.name), ''], rows.slice(0, 200).map(row => cells(el('code', {}, row.id), ...resource.fields.map(item => row[item.name] === undefined || row[item.name] === null ? '—' : String(row[item.name])), el('div', { className: 'row' }, button('Edit in console', () => { const body = Object.fromEntries(resource.fields.filter(item => row[item.name] !== undefined).map(item => [item.name, row[item.name]])); consoleDraft = { method: 'PATCH', path: `/${resource.name}/${row.id}`, body: JSON.stringify(body, null, 2) }; consoleResult = null; location.hash = 'console'; }, 'small', { 'aria-label': 'Edit ' + row.id + ' in console' }), button('History', attempt(() => openHistory(resource.name, row.id)), 'small', { 'aria-label': 'History of ' + row.id }))))) : el('p', { className: 'hint' }, 'No records yet.'),
+    state.deleted.some(item => item.resource === resource.name) && el('section', { className: 'block' }, el('h2', {}, 'Recently deleted'), table(['id', 'Deleted', ''], state.deleted.filter(item => item.resource === resource.name).map(item => cells(el('code', {}, item.id), when(item.at), el('div', { className: 'row' }, button('View and restore', attempt(() => openHistory(item.resource, item.id)), 'small', { 'aria-label': 'View and restore ' + item.id }), button('Erase for good', attempt(async () => { if (confirm('Erase this record and its history? This cannot be undone.')) await admin('eraseRecord', item); }), 'small danger', { 'aria-label': 'Erase ' + item.id }))))))];
 }
 function resourceEditor() {
   const { resource, original } = draft, label = (item, text) => `${text} for ${item.name || 'new field'}`;
@@ -197,18 +298,22 @@ function resourceEditor() {
 }
 
 /* ---------- shell ---------- */
-const TABS = [['overview', 'Overview'], ['resources', 'Resources'], ['keys', 'API keys'], ['webhooks', 'Webhooks'], ['console', 'Console'], ['logs', 'Request log'], ['settings', 'Settings']];
+const HOME = serverMode ? 'overview' : 'lab', DEMOS = [['lab', 'Signal test'], ['tills', 'Two tills']];
+const tabNow = () => { const requested = location.hash.slice(1); return Object.hasOwn(views, requested) ? requested : HOME; };
+const TABS = [['overview', 'Overview'], ['resources', 'Resources'], ['keys', 'API keys'], ['webhooks', 'Webhooks'], ['console', 'Console'], ['logs', 'Request log'], ['connect', 'Add to an app'], ['settings', 'Settings']];
 function render() {
   if (!state) return login();
-  const requested = location.hash.slice(1), tab = Object.hasOwn(views, requested) ? requested : 'overview';
+  const tab = tabNow(), link = ([id, label]) => el('a', { href: '#' + id, 'aria-current': id === tab ? 'page' : undefined }, label);
+  document.title = (tab === HOME && !serverMode ? 'APIs that survive a bad signal' : [...DEMOS, ...TABS].find(([id]) => id === tab)[1]) + ' | LulaRelay';
   app.replaceChildren(el('div', { className: 'shell' }, el('aside', { className: 'side' }, el('div', { className: 'brand' }, 'Lula', el('b', {}, 'Relay')),
-    el('nav', { 'aria-label': 'LulaRelay' }, TABS.map(([id, label]) => el('a', { href: '#' + id, 'aria-current': id === tab ? 'page' : undefined }, label))),
+    el('nav', { 'aria-label': 'LulaRelay' }, el('strong', {}, 'See it work'), DEMOS.map(link), el('strong', {}, 'Your API'), TABS.map(link)),
     el('div', { className: 'mode' }, serverMode ? 'Connected to the server' : 'Browser demo. Saved on this device only.', serverMode ? button('Sign out', () => { token = ''; state = null; sessionStorage.removeItem('lularelay-admin'); render(); }, 'small') : el('a', { href: '../../project/lularelay/' }, 'About this project'), credit())), el('main', {}, views[tab]())));
 }
 function login() {
   let value = '';
   app.replaceChildren(el('form', { className: 'login', onsubmit: async event => { event.preventDefault(); token = value.trim(); try { await admin('state'); sessionStorage.setItem('lularelay-admin', token); render(); } catch (error) { token = ''; toast(error.status === 401 ? 'That admin token is not correct.' : 'The server could not be reached.'); } } }, el('h1', {}, 'Sign in to LulaRelay'), field('Admin token', el('input', { type: 'password', required: true, autocomplete: 'current-password', oninput: event => { value = event.target.value; } }), 'The server prints where to find it when it starts.'), el('button', { className: 'primary' }, 'Sign in'), credit()));
 }
-window.addEventListener('hashchange', () => { draft = null; if (location.hash !== '#resources') recordsFor = null; if (!['#keys', '#webhooks'].includes(location.hash)) secretNotice = null; if (state) { render(); scrollTo(0, 0); } });
+window.addEventListener('hashchange', () => { draft = null; if (location.hash !== '#resources') recordsFor = historyFor = null; if (!['#keys', '#webhooks'].includes(location.hash)) secretNotice = null; if (state) { render(); scrollTo(0, 0); } });
 if (engine) await admin('state'); else if (token) await admin('state').catch(() => { token = ''; });
 render();
+if (state && tabNow() === 'lab') void startLab();

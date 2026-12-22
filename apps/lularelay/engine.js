@@ -1,6 +1,10 @@
 /** LulaRelay engine: one implementation for the browser demo and the Node server.
  * handle()  answers public API requests.
- * admin()   changes configuration; the host must authenticate callers first. */
+ * admin()   changes configuration; the host must authenticate callers first.
+ * tick()    sends webhooks that are due; the server calls it on a timer.
+ *
+ * Built for bad connections: a write can be repeated safely, edits made apart are
+ * merged field by field, and devices catch up by asking only for what changed. */
 export const FIELD_TYPES = ['string', 'number', 'integer', 'boolean', 'date', 'email', 'enum'];
 export const OPERATIONS = {
   list: { method: 'GET', scope: 'read', item: false },
@@ -12,6 +16,10 @@ export const OPERATIONS = {
 };
 const RESERVED_FIELDS = new Set(['id', 'createdAt', 'updatedAt', 'page', 'limit', 'sort', 'q', 'constructor']);
 const RESERVED_RESOURCES = new Set(['health', 'admin', 'constructor']);
+const META = ['id', 'createdAt', 'updatedAt', '_version'];
+const HISTORY = 20, FEED = 5000, FEED_PAGE = 500, RECEIPTS = 5000, RECEIPT_DAYS = 30, DELIVERIES = 500;
+/** Seconds to wait before each webhook attempt after the first. */
+const WEBHOOK_WAITS = [10, 60, 300, 1800, 7200, 21600];
 const encoder = new TextEncoder();
 const hex = buffer => [...new Uint8Array(buffer)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 const random = bytes => hex(crypto.getRandomValues(new Uint8Array(bytes)));
@@ -33,10 +41,10 @@ const integer = (value, label, min, max) => {
 
 export function defaultState() {
   const created = now();
-  const row = (id, values) => ({ id, ...values, createdAt: created, updatedAt: created });
+  const row = (id, values) => ({ id, ...values, createdAt: created, updatedAt: created, _version: 1 });
   const methods = Object.fromEntries(Object.entries(OPERATIONS).map(([name, op]) => [name, { enabled: true, auth: op.scope === 'read' ? 'public' : 'key' }]));
   return {
-    format: 1,
+    format: 2, epoch: random(4), sequence: 0, changes: [], history: {}, receipts: {},
     settings: {
       name: 'Corner Shop API', description: 'Products and orders for a neighbourhood shop.', version: '1.0.0', basePath: '/v1',
       enabled: true, corsOrigins: ['*'], rateLimit: { enabled: true, limit: 60, windowSeconds: 60 }, latencyMs: 0, defaultPageSize: 20, maxPageSize: 100,
@@ -68,10 +76,16 @@ export function defaultState() {
   };
 }
 
+/** Data saved by the first LulaRelay release has no versions or history yet. */
+export function upgradeState(value) {
+  if (value?.format !== 1 || !value.data || typeof value.data !== 'object') return value;
+  const data = Object.fromEntries(Object.entries(value.data).map(([name, rows]) => [name, Array.isArray(rows) ? rows.map(item => ({ ...item, _version: 1 })) : rows]));
+  return { ...value, format: 2, epoch: random(4), sequence: 0, changes: [], history: {}, receipts: {}, data, deliveries: (value.deliveries || []).map(item => ({ ...item, attempts: 1 })) };
+}
 /** Saved data must have this shape before an engine can start from it. */
 export function isState(value) {
-  return value?.format === 1 && !!value.settings?.rateLimit && Array.isArray(value.settings.corsOrigins) && !!value.data && typeof value.data === 'object'
-    && ['resources', 'keys', 'webhooks', 'deliveries', 'logs'].every(name => Array.isArray(value[name]))
+  return value?.format === 2 && typeof value.epoch === 'string' && Number.isInteger(value.sequence) && ['history', 'receipts'].every(name => value[name] && typeof value[name] === 'object') && !!value.settings?.rateLimit && Array.isArray(value.settings.corsOrigins) && !!value.data && typeof value.data === 'object'
+    && ['resources', 'keys', 'webhooks', 'deliveries', 'logs', 'changes'].every(name => Array.isArray(value[name]))
     && value.resources.every(resource => Array.isArray(resource?.fields) && Object.keys(OPERATIONS).every(name => resource.methods?.[name]));
 }
 
@@ -199,8 +213,10 @@ export function openApi(state, serverUrl = '') {
     const required = resource.fields.filter(field => field.required).map(field => field.name);
     const input = resource.name + 'Input';
     schemas[input] = { type: 'object', additionalProperties: false, properties, ...(required.length ? { required } : {}) };
-    schemas[resource.name + 'Patch'] = { type: 'object', additionalProperties: false, properties };
-    schemas[resource.name] = { allOf: [{ type: 'object', properties: { ...properties, id: { type: 'string' }, createdAt: { type: 'string', format: 'date-time' }, updatedAt: { type: 'string', format: 'date-time' } }, required: [...required, 'id', 'createdAt', 'updatedAt'] }] };
+    const adjustable = Object.fromEntries(Object.entries(properties).map(([name, schema]) => [name, ['number', 'integer'].includes([].concat(schema.type)[0]) ? { anyOf: [schema, { type: 'object', additionalProperties: false, required: ['$add'], properties: { $add: { type: 'number' } } }] } : schema]));
+    schemas[resource.name + 'Patch'] = { type: 'object', additionalProperties: false, properties: adjustable };
+    schemas[input + 'WithId'] = { type: 'object', additionalProperties: false, properties: { ...properties, id: { type: 'string', pattern: '^[A-Za-z0-9_-]{8,64}$' } }, ...(required.length ? { required } : {}) };
+    schemas[resource.name] = { allOf: [{ type: 'object', properties: { ...properties, id: { type: 'string' }, createdAt: { type: 'string', format: 'date-time' }, updatedAt: { type: 'string', format: 'date-time' }, _version: { type: 'integer' } }, required: [...required, 'id', 'createdAt', 'updatedAt', '_version'] }] };
     for (const [operation, spec] of Object.entries(OPERATIONS)) {
       const config = resource.methods[operation];
       if (!config.enabled) continue;
@@ -209,12 +225,13 @@ export function openApi(state, serverUrl = '') {
       item[spec.method.toLowerCase()] = {
         operationId: operation + '_' + resource.name.replaceAll('-', '_'), tags: [resource.name], summary: `${operation[0].toUpperCase() + operation.slice(1)} ${resource.name}`,
         security: config.auth === 'key' ? [{ bearer: [] }] : [],
-        ...(spec.item ? { parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }] } : operation === 'list' ? { parameters: [['page', 'integer'], ['limit', 'integer'], ['sort', 'string'], ['q', 'string'], ...resource.fields.map(field => [field.name, 'string'])].map(([name, type]) => ({ name, in: 'query', schema: { type } })) } : {}),
-        ...(['create', 'replace', 'update'].includes(operation) ? { requestBody: { required: true, content: json(reference(operation === 'update' ? resource.name + 'Patch' : input)) } } : {}),
+        ...(spec.item || operation === 'create' ? { parameters: [...(spec.item ? [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }] : []), ...(spec.scope === 'write' ? [{ name: 'Idempotency-Key', in: 'header', description: 'Repeat the same request with the same key and it is applied once.', schema: { type: 'string', minLength: 8, maxLength: 128 } }] : []), ...(spec.scope === 'write' && spec.item ? [{ name: 'X-Base-Version', in: 'header', description: 'The _version this change was based on. Changes to different fields are merged; clashes return 409.', schema: { type: 'integer' } }, { name: 'X-Client-Id', in: 'header', schema: { type: 'string' } }] : [])] } : operation === 'list' ? { parameters: [['page', 'integer'], ['limit', 'integer'], ['sort', 'string'], ['q', 'string'], ...resource.fields.map(field => [field.name, 'string'])].map(([name, type]) => ({ name, in: 'query', schema: { type } })) } : {}),
+        ...(['create', 'replace', 'update'].includes(operation) ? { requestBody: { required: true, content: json(reference(operation === 'update' ? resource.name + 'Patch' : operation === 'create' ? input + 'WithId' : input)) } } : {}),
         responses: { [success[0]]: { description: 'Success', ...(success[1] ? { content: json(success[1]) } : {}) }, default: { description: 'Error', content: json(reference('Error')) } },
       };
     }
   }
+  paths['/_changes'] = { get: { operationId: 'list_changes', summary: 'What changed since a cursor', security: [{}, { bearer: [] }], parameters: [{ name: 'since', in: 'query', schema: { type: 'string' } }], responses: { 200: { description: 'Success', content: json({ type: 'object', properties: { data: { type: 'array', items: { type: 'object' } }, cursor: { type: 'string' }, reset: { type: 'boolean' }, more: { type: 'boolean' } } }) } } } };
   return {
     openapi: '3.1.0', info: { title: settings.name, version: settings.version, description: settings.description }, servers: [{ url: serverUrl + settings.basePath }], paths,
     components: { securitySchemes: { bearer: { type: 'http', scheme: 'bearer' } }, schemas: { ...schemas, Error: { type: 'object', properties: { error: { type: 'object', properties: { code: { type: 'string' }, message: { type: 'string' }, details: { type: 'array', items: { type: 'object' } } }, required: ['code', 'message'] } } } } },
@@ -226,23 +243,63 @@ export function openApi(state, serverUrl = '') {
 export function createEngine({ state = defaultState(), save = () => {}, deliver = null, allowHttpWebhooks = false } = {}) {
   const limits = new Map();
   const records = name => (Object.hasOwn(state.data, name) ? state.data[name] : (state.data[name] = []));
-  const problem = (status, code, message, extra = {}) => ({ status, body: { error: { code, message, ...(extra.details ? { details: extra.details } : {}) } }, headers: extra.headers || {} });
+  const problem = (status, code, message, extra = {}) => ({ status, body: { error: { code, message, ...(extra.details ? { details: extra.details } : {}), ...(extra.current ? { current: extra.current } : {}) } }, headers: extra.headers || {} });
+  const pastOf = (name, id) => (Object.hasOwn(state.history, name) && Object.hasOwn(state.history[name], id) ? state.history[name][id] : []);
+  /** Devices holding an older copy must fetch everything again after a structural change. */
+  const newEpoch = () => { state.epoch = random(4); state.changes = []; };
 
-  async function sendWebhook(hook, event, data) {
-    const payload = JSON.stringify({ id: 'evt_' + random(8), event, createdAt: now(), data });
-    const entry = { id: 'dlv_' + random(6), at: now(), event, url: hook.url, status: 'not sent (browser mode)', ok: null };
-    if (deliver) {
-      try {
-        const status = await deliver(hook.url, { 'Content-Type': 'application/json', 'X-LulaRelay-Event': event, 'X-LulaRelay-Signature': await sign(hook.secret, payload) }, payload);
-        Object.assign(entry, { status, ok: status >= 200 && status < 300 });
-      } catch (error) { Object.assign(entry, { status: 'failed: ' + (error.name === 'TimeoutError' ? 'timed out' : 'could not connect'), ok: false }); }
+  /** Every write lands here, so history, the change feed and webhooks always agree. */
+  function commit(name, action, record, previous, context = {}) {
+    const before = previous || {}, fields = ['updated', 'restored'].includes(action) ? [...new Set([...Object.keys(before), ...Object.keys(record)])].filter(field => !META.includes(field) && before[field] !== record[field]) : [];
+    const store = Object.hasOwn(state.history, name) ? state.history[name] : (state.history[name] = {});
+    const entries = Object.hasOwn(store, record.id) ? store[record.id] : (store[record.id] = previous ? [{ version: previous._version, at: previous.updatedAt, by: null, client: null, action: 'earlier', fields: [], data: clone(previous) }] : []);
+    entries.push({ version: record._version, at: record.updatedAt, by: context.by || null, client: context.client || null, action, fields, data: clone(record) });
+    if (entries.length > HISTORY) entries.splice(0, entries.length - HISTORY);
+    if (action === 'deleted') {
+      const gone = Object.entries(store).filter(([, list]) => list.at(-1).action === 'deleted').sort((a, b) => a[1].at(-1).at.localeCompare(b[1].at(-1).at));
+      for (const [id] of gone.slice(0, Math.max(0, gone.length - 500))) delete store[id];
     }
-    state.deliveries.unshift(entry); state.deliveries.length = Math.min(state.deliveries.length, 100); save();
+    state.changes.push({ seq: ++state.sequence, resource: name, id: record.id, deleted: action === 'deleted' });
+    if (state.changes.length > FEED) state.changes.splice(0, state.changes.length - FEED);
+    emit(name, action === 'restored' ? 'updated' : action, record);
+  }
+
+  function queueWebhook(hook, event, data) {
+    const eventId = 'evt_' + random(8);
+    const entry = { id: 'dlv_' + random(6), at: now(), hook: hook.id, event, url: hook.url, attempts: 0, status: deliver ? 'waiting' : 'not sent (browser mode)', nextAt: deliver ? now() : null, payload: deliver ? JSON.stringify({ id: eventId, event, createdAt: now(), data }) : null, eventId };
+    state.deliveries.unshift(entry);
+    // Forget finished deliveries first; one that is still waiting is only dropped if nothing else is left.
+    for (let index = state.deliveries.length - 1; state.deliveries.length > DELIVERIES && index >= 0; index--) if (!state.deliveries[index].nextAt) state.deliveries.splice(index, 1);
+    state.deliveries.length = Math.min(state.deliveries.length, DELIVERIES * 4);
     return entry;
   }
+  async function attemptDelivery(entry) {
+    const hook = state.webhooks.find(item => item.id === entry.hook);
+    if (!hook) { Object.assign(entry, { status: 'cancelled', nextAt: null, payload: null }); return entry; }
+    let ok = false, status;
+    try {
+      status = await deliver(hook.url, { 'Content-Type': 'application/json', 'X-LulaRelay-Event': entry.event, 'X-LulaRelay-Delivery': entry.eventId, 'X-LulaRelay-Signature': await sign(hook.secret, entry.payload) }, entry.payload);
+      ok = status >= 200 && status < 300;
+    } catch (error) { status = error.name === 'TimeoutError' ? 'timed out' : 'could not connect'; }
+    const wait = WEBHOOK_WAITS[entry.attempts]; entry.attempts++;
+    if (ok) Object.assign(entry, { status: 'delivered', nextAt: null, payload: null });
+    else if (wait) Object.assign(entry, { status: 'retrying: ' + status, nextAt: new Date(Date.now() + wait * 1000).toISOString() });
+    else Object.assign(entry, { status: 'failed: ' + status, nextAt: null });
+    save();
+    return entry;
+  }
+  let ticking = false;
+  async function tick() {
+    if (!deliver || ticking) return;
+    ticking = true;
+    try {
+      const time = now(), due = state.deliveries.filter(entry => entry.nextAt && entry.nextAt <= time && state.webhooks.some(hook => hook.id === entry.hook && hook.active)).reverse().slice(0, 20);
+      await Promise.all(due.map(attemptDelivery));
+    } finally { ticking = false; }
+  }
   function emit(resource, action, data) {
-    const event = `${resource}.${action}`, copy = clone(data);
-    for (const hook of state.webhooks) if (hook.active && (hook.events.includes('*') || hook.events.includes(event))) void sendWebhook(hook, event, copy);
+    const event = `${resource}.${action}`;
+    for (const hook of state.webhooks) if (hook.active && (hook.events.includes('*') || hook.events.includes(event))) queueWebhook(hook, event, data);
   }
   function rateLimit(identity) {
     const { enabled, limit, windowSeconds } = state.settings.rateLimit;
@@ -276,6 +333,31 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
     return { status: 200, headers: { 'X-Total-Count': String(rows.length) }, body: { data: rows.slice((page - 1) * limit, page * limit), meta: { page, limit, total: rows.length, pages: Math.max(1, Math.ceil(rows.length / limit)) } } };
   }
 
+  /** What a device needs to catch up: only records that changed since its cursor. */
+  function feed(params, key) {
+    const readable = new Set(state.resources.filter(item => item.methods.list.enabled && (item.methods.list.auth === 'public' || key?.scopes.includes('read'))).map(item => item.name));
+    const [epoch, sequence] = (params.get('since') || '').split('.'), since = Number(sequence), oldest = state.changes[0]?.seq ?? state.sequence + 1;
+    // A different key can see different resources, so the cursor remembers what it covered.
+    const view = [...readable].sort().join('+');
+    const covered = (params.get('since') || '').split('.').slice(2).join('.');
+    const cursor = seq => `${state.epoch}.${seq}.${view}`;
+    if (epoch !== state.epoch || !Number.isInteger(since) || since > state.sequence || since < oldest - 1 || covered !== view) {
+      return { status: 200, body: { data: [...readable].flatMap(name => records(name).map(record => ({ resource: name, id: record.id, record }))), cursor: cursor(state.sequence), reset: true, more: false } };
+    }
+    const page = state.changes.slice(since - oldest + 1, since - oldest + 1 + FEED_PAGE), latest = new Map();
+    for (const change of page) if (readable.has(change.resource)) latest.set(change.resource + '/' + change.id, change);
+    const last = page.at(-1)?.seq ?? since;
+    return { status: 200, body: { data: [...latest.values()].map(({ resource, id }) => { const record = records(resource).find(item => item.id === id); return record ? { resource, id, record } : { resource, id, deleted: true }; }), cursor: cursor(last), reset: false, more: last < state.sequence } };
+  }
+  /** Which of these fields did somebody else change after the version this edit started from? */
+  function clashes(name, current, base, client, body) {
+    if (base === current._version) return [];
+    const past = pastOf(name, current.id), known = base < current._version && past.some(entry => entry.version === base);
+    const theirs = new Set(known ? past.filter(entry => entry.version > base && (!client || entry.client !== client)).flatMap(entry => entry.fields) : Object.keys(body));
+    return Object.keys(body).filter(field => theirs.has(field) && !(body[field] && typeof body[field] === 'object') && (body[field] ?? null) !== (current[field] ?? null))
+      .map(field => ({ field, message: 'was changed by someone else', yours: body[field] ?? null, current: current[field] ?? null }));
+  }
+
   async function route(request, url, context) {
     const { settings } = state, base = settings.basePath, method = request.method;
     const relative = url.pathname.slice(base.length).replace(/\/+$/, '');
@@ -291,6 +373,13 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
       if (method !== 'GET') return problem(405, 'method_not_allowed', 'Use GET here.', { headers: { Allow: 'GET, OPTIONS' } });
       return { status: 200, body: relative === '/health' ? { status: 'ok', name: settings.name, version: settings.version, time: now() } : openApi(state, request.origin || '') };
     }
+    if (relative === '/_changes') {
+      if (method !== 'GET') return problem(405, 'method_not_allowed', 'Use GET here.', { headers: { Allow: 'GET, OPTIONS' } });
+      if (token && !key) return problem(401, 'invalid_key', 'This API key is wrong or has been revoked.', { headers: { 'WWW-Authenticate': 'Bearer' } });
+      return feed(url.searchParams, key);
+    }
+    // Hash before touching data: everything after this line runs without a pause, so two requests cannot interleave.
+    const fingerprint = request.headers['idempotency-key'] ? await sha256(`${method} ${url.pathname}\n${request.body || ''}`) : null;
     let parts;
     try { parts = relative.split('/').slice(1).map(decodeURIComponent); } catch { return problem(400, 'invalid_path', 'The address is not valid.'); }
     const resource = state.resources.find(item => item.name === parts[0]);
@@ -303,26 +392,76 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
       if (!key) return problem(401, 'invalid_key', token ? 'This API key is wrong or has been revoked.' : 'Send an API key: Authorization: Bearer <key>.', { headers: { 'WWW-Authenticate': 'Bearer' } });
       if (!key.scopes.includes(spec.scope)) return problem(403, 'missing_scope', `This key does not have ${spec.scope} access.`);
     }
-    const rows = records(resource.name);
     if (operation === 'list') return list(resource, url.searchParams);
-    const index = id ? rows.findIndex(item => item.id === id) : -1;
-    if (id && index < 0) return problem(404, 'not_found', `No ${resource.name} record has the id “${id}”.`);
-    if (operation === 'get') return { status: 200, body: rows[index] };
-    if (operation === 'delete') { const [removed] = rows.splice(index, 1); emit(resource.name, 'deleted', removed); return { status: 204, body: null }; }
+    const receiptKey = spec.scope === 'write' ? request.headers['idempotency-key'] : undefined;
+    if (receiptKey === undefined) return change(resource, operation, id, request, key);
+    if (!/^[\x21-\x7e]{8,128}$/.test(receiptKey)) return problem(400, 'invalid_idempotency_key', 'Idempotency-Key must be 8 to 128 characters with no spaces.');
+    const slot = (key?.id || 'public') + ':' + receiptKey, receipt = Object.hasOwn(state.receipts, slot) ? state.receipts[slot] : null;
+    if (receipt && Date.now() - Date.parse(receipt.at) < RECEIPT_DAYS * 864e5) {
+      if (receipt.fingerprint !== fingerprint) return problem(422, 'idempotency_mismatch', 'This Idempotency-Key was already used for a different request.');
+      return { status: receipt.status, body: receipt.body, headers: { ...receipt.headers, 'Idempotent-Replayed': 'true' } };
+    }
+    const result = change(resource, operation, id, request, key);
+    if (result.status < 300) {
+      delete state.receipts[slot];
+      state.receipts[slot] = { fingerprint, status: result.status, body: result.body === null ? null : clone(result.body), headers: { ...result.headers }, at: now() };
+      // Oldest first, so stop at the first one worth keeping.
+      const slots = Object.keys(state.receipts); let count = slots.length;
+      for (const old of slots) { if (count <= RECEIPTS && Date.now() - Date.parse(state.receipts[old].at) < RECEIPT_DAYS * 864e5) break; delete state.receipts[old]; count--; }
+    }
+    return result;
+  }
+
+  /** One read or write of a single record. Never awaits. */
+  function change(resource, operation, id, request, key) {
+    const { headers } = request, rows = records(resource.name), base = state.settings.basePath, etag = record => ({ ETag: `"${record._version}"` });
+    const who = { by: key?.name || null, client: headers['x-client-id']?.slice(0, 64) || null };
+    const index = id ? rows.findIndex(item => item.id === id) : -1, current = rows[index];
+    if (id && !current) return problem(404, 'not_found', `No ${resource.name} record has the id “${id}”.`);
+    if (operation === 'get') return headers['if-none-match'] === `"${current._version}"` ? { status: 304, body: null, headers: etag(current) } : { status: 200, body: current, headers: etag(current) };
+    if (current && headers['if-match'] && headers['if-match'] !== '*' && headers['if-match'] !== `"${current._version}"`) return problem(412, 'version_mismatch', 'This record has changed since you read it.', { current });
+    const baseVersion = headers['x-base-version'] === undefined ? null : Number(headers['x-base-version']);
+    if (baseVersion !== null && !(Number.isInteger(baseVersion) && baseVersion > 0)) return problem(400, 'invalid_base_version', 'X-Base-Version must be a whole number.');
+    const time = now();
+    if (operation === 'delete') {
+      if (baseVersion !== null && baseVersion !== current._version && !pastOf(resource.name, id).filter(entry => entry.version > baseVersion).every(entry => who.client && entry.client === who.client)) return problem(409, 'conflict', 'Someone changed this record after you last saw it.', { current });
+      rows.splice(index, 1); commit(resource.name, 'deleted', { ...current, updatedAt: time, _version: current._version + 1 }, current, who);
+      return { status: 204, body: null };
+    }
     let body;
     try { body = JSON.parse(request.body || ''); } catch { return problem(400, 'invalid_json', 'The request body must be valid JSON.'); }
     if (!body || typeof body !== 'object' || Array.isArray(body)) return problem(400, 'invalid_json', 'The request body must be a JSON object.');
-    const current = rows[index];
-    let candidate = body;
-    if (operation === 'update') { const { id: _id, createdAt: _created, updatedAt: _updated, ...rest } = current; candidate = { ...rest, ...body }; }
+    let candidate = body, newId = null;
+    if (operation === 'create' && body.id !== undefined) {
+      // Devices choose the id while offline, so later changes can already refer to it.
+      ({ id: newId, ...candidate } = body);
+      if (typeof newId !== 'string' || !/^[A-Za-z0-9_-]{8,64}$/.test(newId)) return problem(422, 'validation_failed', 'Some fields need attention.', { details: [{ field: 'id', message: 'must be 8 to 64 letters, numbers, - or _' }] });
+      if (rows.some(item => item.id === newId) || pastOf(resource.name, newId).length) return problem(409, 'duplicate_id', 'A record with this id already exists.');
+    }
+    if (current && baseVersion !== null) {
+      const compared = operation === 'replace' ? { ...Object.fromEntries(resource.fields.map(field => [field.name, null])), ...body } : body;
+      const details = clashes(resource.name, current, baseVersion, who.client, compared);
+      if (details.length) return problem(409, 'conflict', 'Someone else changed the same fields.', { details, current });
+    }
+    if (operation === 'update') {
+      candidate = Object.fromEntries(Object.entries(current).filter(([name]) => !META.includes(name)));
+      for (const [name, value] of Object.entries(body)) {
+        const adjust = value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 1 && Object.hasOwn(value, '$add');
+        if (!adjust) { candidate[name] = value; continue; }
+        const field = resource.fields.find(item => item.name === name);
+        if (!field || !['number', 'integer'].includes(field.type) || typeof value.$add !== 'number') return problem(422, 'validation_failed', 'Some fields need attention.', { details: [{ field: name, message: '$add only works with a number on a number field' }] });
+        candidate[name] = Number(((current[name] ?? 0) + value.$add).toFixed(10));
+      }
+    }
     const details = validate(resource, candidate);
     if (details.length) return problem(422, 'validation_failed', 'Some fields need attention.', { details });
     const clash = resource.fields.find(field => field.unique && candidate[field.name] !== undefined && candidate[field.name] !== null && rows.some((item, position) => position !== index && item[field.name] === candidate[field.name]));
     if (clash) return problem(409, 'duplicate_value', `Another record already uses this ${clash.name}.`, { details: [{ field: clash.name, message: 'must be unique' }] });
-    const time = now(), saved = { id: current?.id || resource.name.slice(0, 3) + '_' + random(8), ...candidate, createdAt: current?.createdAt || time, updatedAt: time };
-    if (operation === 'create') rows.push(saved); else rows[index] = saved;
-    emit(resource.name, operation === 'create' ? 'created' : 'updated', saved);
-    return operation === 'create' ? { status: 201, body: saved, headers: { Location: `${base}/${resource.name}/${saved.id}` } } : { status: 200, body: saved };
+    const saved = { id: current?.id || newId || resource.name.slice(0, 3) + '_' + random(8), ...candidate, createdAt: current?.createdAt || time, updatedAt: time, _version: (current?._version || 0) + 1 };
+    if (current) rows[index] = saved; else rows.push(saved);
+    commit(resource.name, current ? 'updated' : 'created', saved, current, who);
+    const merged = current && baseVersion !== null && baseVersion < current._version ? { 'X-Merged': 'true' } : {};
+    return current ? { status: 200, body: saved, headers: { ...etag(saved), ...merged } } : { status: 201, body: saved, headers: { ...etag(saved), Location: `${base}/${resource.name}/${saved.id}` } };
   }
 
   /** request: {method, url, headers (lowercase names), body (text), ip, origin} */
@@ -335,12 +474,12 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
     const cors = {}, allowed = state.settings.corsOrigins;
     if (headers.origin && (allowed.includes('*') || allowed.includes(headers.origin))) {
       cors['Access-Control-Allow-Origin'] = allowed.includes('*') ? '*' : headers.origin;
-      cors['Access-Control-Expose-Headers'] = 'Location, X-Total-Count, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After';
+      cors['Access-Control-Expose-Headers'] = 'Location, ETag, Idempotent-Replayed, X-Merged, X-Total-Count, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After';
     }
     if (!allowed.includes('*')) cors.Vary = 'Origin';
     let response;
     if (method === 'OPTIONS') {
-      if (cors['Access-Control-Allow-Origin']) Object.assign(cors, { 'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-API-Key', 'Access-Control-Max-Age': '600' });
+      if (cors['Access-Control-Allow-Origin']) Object.assign(cors, { 'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-API-Key, Idempotency-Key, X-Base-Version, X-Client-Id, If-Match, If-None-Match', 'Access-Control-Max-Age': '600' });
       response = { status: 204, body: null };
     } else {
       if (state.settings.latencyMs) await new Promise(resolve => setTimeout(resolve, state.settings.latencyMs));
@@ -352,7 +491,9 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
     return { status: response.status, body: response.body === null ? null : clone(response.body), headers: { ...(response.body === null ? {} : { 'Content-Type': 'application/json' }), 'Cache-Control': 'no-store', ...context.headers, ...cors, ...response.headers } };
   }
 
-  const snapshot = () => ({ ...clone(state), keys: state.keys.map(({ hash, ...key }) => clone(key)), webhooks: state.webhooks.map(({ secret, ...hook }) => clone(hook)), webhookDelivery: !!deliver });
+  const snapshot = () => ({ ...clone({ ...state, receipts: undefined, changes: undefined, history: undefined, deliveries: state.deliveries.slice(0, 50).map(({ payload, ...entry }) => entry) }),
+    deleted: Object.entries(state.history).flatMap(([resource, items]) => Object.entries(items).filter(([, entries]) => entries.at(-1).action === 'deleted').map(([id, entries]) => ({ resource, id, at: entries.at(-1).at }))).sort((a, b) => b.at.localeCompare(a.at)).slice(0, 100),
+    keys: state.keys.map(({ hash, ...key }) => clone(key)), webhooks: state.webhooks.map(({ secret, ...hook }) => clone(hook)), webhookDelivery: !!deliver });
   const find = (items, id) => items.find(item => item.id === id) || fail('That item no longer exists.');
   const actions = {
     state: () => ({}),
@@ -361,7 +502,7 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
       const resource = normaliseResource(input || {}), index = original ? state.resources.findIndex(item => item.name === original) : -1;
       if (original && index < 0) fail('That resource no longer exists.');
       if (state.resources.some((item, position) => item.name === resource.name && position !== index)) fail(`“${resource.name}” already exists.`);
-      const keep = new Set(['id', 'createdAt', 'updatedAt', ...resource.fields.map(field => field.name)]);
+      const keep = new Set([...META, ...resource.fields.map(field => field.name)]);
       const rows = (original ? records(original) : []).map(row => Object.fromEntries(Object.entries(row).filter(([name]) => keep.has(name))));
       // Refuse rules that existing records already break; a new required field may still be filled in later.
       for (const field of resource.fields) {
@@ -370,12 +511,14 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
         if (broken) fail(`${broken} existing record${broken === 1 ? ' does' : 's do'} not fit the new rules for ${field.name}. Fix or delete ${broken === 1 ? 'it' : 'them'} first.`);
         if (field.unique && new Set(values).size !== values.length) fail(`${field.name} cannot be unique yet because some records share the same value.`);
       }
-      if (original) delete state.data[original];
-      state.data[resource.name] = rows;
+      const past = original && Object.hasOwn(state.history, original) ? state.history[original] : {};
+      if (original) { delete state.data[original]; delete state.history[original]; }
+      state.data[resource.name] = rows; state.history[resource.name] = past;
+      newEpoch();
       if (index < 0) state.resources.push(resource); else state.resources[index] = resource;
       if (original && original !== resource.name) for (const hook of state.webhooks) hook.events = hook.events.map(event => event.startsWith(original + '.') ? resource.name + event.slice(original.length) : event);
     },
-    deleteResource: ({ name }) => { state.resources = state.resources.filter(item => item.name !== name); delete state.data[name]; for (const hook of state.webhooks) hook.events = hook.events.filter(event => !event.startsWith(name + '.')); state.webhooks = state.webhooks.filter(hook => hook.events.length); },
+    deleteResource: ({ name }) => { state.resources = state.resources.filter(item => item.name !== name); delete state.data[name]; delete state.history[name]; newEpoch(); for (const hook of state.webhooks) hook.events = hook.events.filter(event => !event.startsWith(name + '.')); state.webhooks = state.webhooks.filter(hook => hook.events.length); },
     createKey: async ({ name, scopes }) => {
       const label = String(name || '').trim().slice(0, 60) || fail('Name the key so you can recognise it.');
       const allowed = ['read', 'write'].filter(scope => scopes?.includes(scope));
@@ -396,7 +539,31 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
     },
     toggleWebhook: ({ id }) => { const hook = find(state.webhooks, id); hook.active = !hook.active; },
     deleteWebhook: ({ id }) => { state.webhooks = state.webhooks.filter(hook => hook.id !== id); },
-    testWebhook: async ({ id }) => ({ delivery: await sendWebhook(find(state.webhooks, id), 'relay.test', { message: 'Hello from LulaRelay' }) }),
+    testWebhook: async ({ id }) => {
+      const entry = queueWebhook(find(state.webhooks, id), 'relay.test', { message: 'Hello from LulaRelay' });
+      if (deliver) { entry.nextAt = null; await attemptDelivery(entry); }
+      return { delivery: { status: entry.status } };
+    },
+    retryDelivery: async ({ id }) => { const entry = find(state.deliveries, id); if (!deliver || !entry.payload) fail('There is nothing left to send for this delivery.'); entry.nextAt = null; await attemptDelivery(entry); return { delivery: { status: entry.status } }; },
+    recordHistory: ({ resource, id }) => ({ history: clone(pastOf(resource, id)).reverse() }),
+    restoreRecord: ({ resource: name, id, version }) => {
+      const resource = state.resources.find(item => item.name === name) || fail('That resource no longer exists.');
+      const past = pastOf(name, id), entry = past.find(item => item.version === version) || fail('That version is no longer kept.');
+      const allowed = new Set(resource.fields.map(field => field.name)), values = Object.fromEntries(Object.entries(entry.data).filter(([field]) => allowed.has(field)));
+      const [error] = validate(resource, values); if (error) fail(`That version no longer fits: ${error.field} ${error.message}.`);
+      const rows = records(name), index = rows.findIndex(item => item.id === id), taken = resource.fields.find(field => field.unique && (values[field.name] ?? null) !== null && rows.some((item, position) => position !== index && item[field.name] === values[field.name]));
+      if (taken) fail(`Another record now uses this ${taken.name}.`);
+      const saved = { id, ...values, createdAt: entry.data.createdAt, updatedAt: now(), _version: past.at(-1).version + 1 }, previous = rows[index];
+      if (previous) rows[index] = saved; else rows.push(saved);
+      commit(name, previous ? 'updated' : 'restored', saved, previous, { by: 'Dashboard' });
+    },
+    eraseRecord: ({ resource, id }) => {
+      if (records(resource).some(item => item.id === id)) fail('Delete the record before erasing it.');
+      if (Object.hasOwn(state.history, resource)) delete state.history[resource][id];
+      // Remove remaining copies of its contents too: saved replies and unsent webhooks.
+      for (const [slot, receipt] of Object.entries(state.receipts)) if (receipt.body?.id === id) receipt.body = { id, erased: true };
+      state.deliveries = state.deliveries.filter(entry => !entry.payload || JSON.parse(entry.payload).data?.id !== id);
+    },
     clearLogs: () => { state.logs = []; state.deliveries = []; },
     importConfig: ({ config }) => {
       if (config?.format !== 1 || !Array.isArray(config.resources)) fail('This is not a LulaRelay configuration file.');
@@ -408,12 +575,12 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
         if (!Array.isArray(rows)) fail(`Records for ${resource.name} must be a list.`);
         const ids = new Set();
         data[resource.name] = rows.map((row, position) => {
-          const { id, createdAt, updatedAt, ...values } = row && typeof row === 'object' ? row : {};
+          const { id, createdAt, updatedAt, _version, ...values } = row && typeof row === 'object' ? row : {};
           const [error] = validate(resource, values);
           if (error) fail(`${resource.name} record ${position + 1}: ${error.field} ${error.message}.`);
           if (typeof id !== 'string' || !id || ids.has(id)) fail(`${resource.name} record ${position + 1} needs its own id.`);
           ids.add(id);
-          return { id, ...values, createdAt: String(createdAt || now()), updatedAt: String(updatedAt || now()) };
+          return { id, ...values, createdAt: String(createdAt || now()), updatedAt: String(updatedAt || now()), _version: 1 };
         });
         for (const field of resource.fields.filter(item => item.unique)) {
           const values = data[resource.name].map(row => row[field.name]).filter(value => value !== undefined && value !== null);
@@ -421,15 +588,15 @@ export function createEngine({ state = defaultState(), save = () => {}, deliver 
         }
       }
       // Assign only after everything validates. Credentials are never in the file.
-      Object.assign(state, { settings, resources, data }); limits.clear();
+      Object.assign(state, { settings, resources, data, history: {}, receipts: {} }); newEpoch(); limits.clear();
     },
     reset: () => { Object.assign(state, defaultState()); limits.clear(); },
   };
   async function admin(action, payload = {}) {
     if (!Object.hasOwn(actions, action)) fail('Unknown action.');
     const result = await actions[action](payload || {}) || {};
-    if (action !== 'state') save();
+    if (!['state', 'recordHistory'].includes(action)) save();
     return { ...result, state: snapshot() };
   }
-  return { handle, admin, exportState: () => clone(state) };
+  return { handle, admin, tick, exportState: () => clone(state) };
 }
