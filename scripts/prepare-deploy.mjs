@@ -13,7 +13,7 @@ for(const file of ['assets/js/site-app.js','assets/img/home','assets/img/portfol
 for(const file of fs.readdirSync(path.join(root,'assets/js')).filter(file=>/^(interactive-scenes|site-behaviour)-[a-f0-9]{10}\.js$/.test(file)))copy('assets/js/'+file);
 for(const file of fs.readdirSync(path.join(root,'assets/css')).filter(file=>/^site-[a-f0-9]{10}\.css$/.test(file)))copy('assets/css/'+file);
 // Static apps: publish the browser files only, never the server or its data.
-for(const file of ['index.html','app.css','app.js','engine.js'])copy('apps/lularelay/'+file);
+for(const file of ['index.html','app.css','app.js','engine.js','client.js','lab.js'])copy('apps/lularelay/'+file);
 const headers=`/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

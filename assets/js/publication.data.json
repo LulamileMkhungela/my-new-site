@@ -12148,7 +12148,7 @@
     },
     "/project/lularelay": {
       "title": "LulaRelay | LulaZel Digital Studio",
-      "description": "An API workspace for designing resources, setting access rules, issuing keys and sending live requests, with a server that runs the same setup over HTTP.",
+      "description": "An API and offline-first client that stop apps losing orders or recording them twice when the connection fails, with a live test that shows the difference.",
       "canonical": "/project/lularelay/",
       "schema": {
         "@context": "https://schema.org",
@@ -12453,7 +12453,7 @@
             "@type": "WebPage",
             "@id": "https://www.lulazel.co.za/project/lularelay/#webpage",
             "name": "LulaRelay | LulaZel Digital Studio",
-            "description": "An API workspace for designing resources, setting access rules, issuing keys and sending live requests, with a server that runs the same setup over HTTP.",
+            "description": "An API and offline-first client that stop apps losing orders or recording them twice when the connection fails, with a live test that shows the difference.",
             "url": "https://www.lulazel.co.za/project/lularelay/",
             "inLanguage": "en-ZA",
             "isPartOf": {

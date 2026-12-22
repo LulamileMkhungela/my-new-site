@@ -584,8 +584,8 @@
   {
     "id": "lularelay",
     "client": "LulaRelay",
-    "title": "Build an API you can configure, protect and test.",
-    "description": "An API workspace for designing resources, setting access rules, issuing keys and sending live requests, with a server that runs the same setup over HTTP.",
+    "title": "The signal drops. The sale doesn’t.",
+    "description": "An API and offline-first client that stop apps losing orders or recording them twice when the connection fails, with a live test that shows the difference.",
     "categories": [
       "built-tools"
     ],
@@ -594,7 +594,7 @@
     "href": "/project/lularelay",
     "image": "/assets/img/portfolio/lularelay.webp",
     "imageSrcset": "/assets/img/portfolio/lularelay-xs.webp 420w, /assets/img/portfolio/lularelay-sm.webp 720w, /assets/img/portfolio/lularelay.webp 1440w",
-    "imageAlt": "LulaRelay cover: build an API, set the rules, test it live",
+    "imageAlt": "LulaRelay cover: the signal drops, the sale doesn’t",
     "year": "2026",
     "status": "Designed & built by Lulamile Mkhungela",
     "categoryActions": {
@@ -606,31 +606,38 @@
     },
     "details": {
       "role": "Designed & built by Lulamile Mkhungela",
-      "context": "LulaRelay · API design, configuration and testing",
+      "context": "LulaRelay · Offline-first API and sync",
       "sections": [
         {
-          "title": "What it does",
+          "title": "The problem",
           "paragraphs": [
-            "Name a resource, choose its fields and LulaRelay gives you working endpoints to list, read, create, replace, update and delete records. Validation, paging, sorting, search and an OpenAPI file come with it."
+            "When a connection fails halfway through a sale, an app cannot tell whether the order was saved. If it gives up, the order is lost. If it tries again, the order can be recorded twice. For a shop working through load shedding or patchy signal, that means missing sales, wrong stock and takings that do not add up."
           ]
         },
         {
-          "title": "What you can configure",
+          "title": "What I built",
           "paragraphs": [
-            "Turn each endpoint on or off and choose whether it is public or needs a key. Issue read or write keys, limit how often callers can make requests, choose which websites may connect, add signed webhooks and set the base path, page sizes and test delay."
+            "LulaRelay saves each change on the device first, then sends it until the server confirms it is stored. Every change carries its own key, so the server recognises a repeat and does not save it again.",
+            "When devices reconnect, their changes are combined. Stock sold on two tills adds up, and edits to different fields merge. If both changed the same price, the shop chooses which one to keep."
           ]
         },
         {
-          "title": "How it works end to end",
+          "title": "See the difference",
           "paragraphs": [
-            "The browser version runs the real API engine inside the page and keeps its data on your device. The end-to-end check issues a key, then creates, reads, updates, lists and deletes a record, and confirms that bad requests are refused.",
-            "To let other apps call the API, run the included Node server. It uses the same engine and dashboard over HTTP, saves its data and delivers webhooks."
+            "The live test sends 30 orders through the same bad connection, once as an ordinary app that tries three times and once with LulaRelay. In 40 simulated runs where the signal dropped out, the ordinary app lost about four orders a run and recorded about two twice. LulaRelay saved every order once.",
+            "The network in the test is simulated. The API engine and the client are the real ones."
+          ]
+        },
+        {
+          "title": "Fully configurable",
+          "paragraphs": [
+            "Define your own records and validation, choose which endpoints are public or need a key, issue and revoke keys, set request limits and connect other services with signed webhooks that try again when they fail. Every record keeps its recent history, so a mistake or deletion can be undone."
           ]
         },
         {
           "title": "Current limits",
           "paragraphs": [
-            "The browser version cannot be called from outside the page and records webhooks without sending them. The server keeps data in one file and runs as a single copy, which suits prototypes and small internal tools rather than high-traffic services."
+            "The version on this site runs inside your browser, so other apps cannot call it and it does not send webhooks. The included Node server does both. It keeps data in one file and runs as a single copy, which suits small shops, prototypes and internal tools rather than high-traffic services."
           ]
         }
       ],
@@ -643,18 +650,18 @@
       "gallery": [
         {
           "src": "/assets/img/portfolio/lularelay-overview.webp",
-          "alt": "LulaRelay overview with a completed end-to-end check and the list of endpoints",
-          "caption": "The end-to-end check, run against the live engine."
+          "alt": "LulaRelay signal test: the ordinary app loses five orders and doubles one, while LulaRelay saves all 30 once",
+          "caption": "The same 30 orders through the same lost signal."
         },
         {
           "src": "/assets/img/portfolio/lularelay-resource.webp",
-          "alt": "LulaRelay resource settings with typed fields and endpoint access rules",
-          "caption": "Fields, validation and access rules for one resource."
+          "alt": "Two tills reconnected after selling offline, with a choice between two prices for brown bread",
+          "caption": "Two tills after reconnecting. Sales added up; one price needs a decision."
         },
         {
           "src": "/assets/img/portfolio/lularelay-console.webp",
-          "alt": "LulaRelay console showing a created record with a 201 response",
-          "caption": "A live request and response in the console."
+          "alt": "LulaRelay record history showing changes to a product and buttons to restore earlier versions",
+          "caption": "Record history, with earlier versions ready to restore."
         }
       ]
     }
