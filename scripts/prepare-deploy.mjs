@@ -12,6 +12,8 @@ for(const alias of Object.keys(aliases).filter(p=>p!=='/index.html'))copy(alias.
 for(const file of ['assets/js/site-app.js','assets/img/home','assets/img/portfolio','assets/img/lulamile.webp','assets/img/lulamile-sm.webp','assets/img/lulamile-avatar.webp','assets/img/logo.svg','assets/img/favicon.svg','assets/img/favicon.png','assets/img/apple-touch-icon.png','assets/img/icon-192.png','assets/img/icon-512.png','assets/img/social-card.png','assets/fonts','assets/prompts'])copy(file);
 for(const file of fs.readdirSync(path.join(root,'assets/js')).filter(file=>/^(interactive-scenes|site-behaviour)-[a-f0-9]{10}\.js$/.test(file)))copy('assets/js/'+file);
 for(const file of fs.readdirSync(path.join(root,'assets/css')).filter(file=>/^site-[a-f0-9]{10}\.css$/.test(file)))copy('assets/css/'+file);
+// Static apps: publish the browser files only, never the server or its data.
+for(const file of ['index.html','app.css','app.js','engine.js'])copy('apps/lularelay/'+file);
 const headers=`/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

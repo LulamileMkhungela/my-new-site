@@ -1,0 +1,83 @@
+/** LulaRelay: exercises the engine through the real HTTP server, start to finish. */
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createHmac } from 'node:crypto';
+import http from 'node:http';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+const root = path.resolve(import.meta.dirname, '..'), data = fs.mkdtempSync(path.join(os.tmpdir(), 'lularelay-'));
+const received = [], listener = http.createServer((request, response) => { let body = ''; request.on('data', chunk => body += chunk); request.on('end', () => { received.push({ headers: request.headers, body }); response.end(); }); });
+await new Promise(resolve => listener.listen(0, '127.0.0.1', resolve));
+let child, origin;
+async function start() {
+  child = spawn(process.execPath, [path.join(root, 'apps/lularelay/server.mjs')], { env: { ...process.env, PORT: '0', HOST: '127.0.0.1', LULARELAY_DATA: data, LULARELAY_ADMIN_TOKEN: 'test-token', LULARELAY_ALLOW_HTTP_WEBHOOKS: '1' }, stdio: ['ignore', 'pipe', 'inherit'] });
+  origin = await new Promise((resolve, reject) => { child.stdout.on('data', chunk => { const match = /localhost:(\d+)/.exec(chunk); if (match) resolve('http://127.0.0.1:' + match[1]); }); child.once('exit', code => reject(new Error('Server exited: ' + code))); });
+}
+const stop = () => new Promise(resolve => { child.once('exit', resolve); child.kill('SIGTERM'); });
+const rpc = async (action, payload, token = 'test-token') => { const response = await fetch(origin + '/admin/rpc', { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: JSON.stringify({ action, payload }) }); return { status: response.status, ...(await response.json()) }; };
+const api = async (method, url, { key, body, headers } = {}) => { const response = await fetch(origin + url, { method, headers: { ...(key ? { Authorization: 'Bearer ' + key } : {}), ...headers }, body: body && (typeof body === 'string' ? body : JSON.stringify(body)) }), text = await response.text(); return { status: response.status, headers: response.headers, body: text ? JSON.parse(text) : null }; };
+try {
+  await start();
+  assert.equal((await rpc('state', {}, 'wrong')).status, 401, 'Admin needs the right token');
+  assert.match(await (await fetch(origin + '/')).text(), /content="server"/);
+  for (const url of ['/server.mjs', '/.data/state.json', '/README.md']) assert.equal((await fetch(origin + url)).status, 404, 'Not served: ' + url);
+  assert.equal((await fetch(origin + '/assets/fonts/poppins-latin-400-normal.woff2')).status, 200);
+  const methods = Object.fromEntries(['list', 'get', 'create', 'replace', 'update', 'delete'].map(name => [name, { enabled: true, auth: name === 'list' ? 'public' : 'key' }]));
+  const resource = { name: 'books', fields: [{ name: 'title', type: 'string', required: true, min: 2 }, { name: 'isbn', type: 'string', unique: true }, { name: 'pages', type: 'integer', min: 1 }, { name: 'released', type: 'date' }], methods };
+  assert.equal((await rpc('saveResource', { resource })).status, 200);
+  assert.equal((await rpc('saveResource', { resource })).status, 400, 'Duplicate resource');
+  for (const name of ['__proto__', 'constructor', 'Bad Name']) assert.equal((await rpc('saveResource', { resource: { ...resource, name } })).status, 400);
+  const write = (await rpc('createKey', { name: 'Writer', scopes: ['read', 'write'] })), read = (await rpc('createKey', { name: 'Reader', scopes: ['read'] })), key = write.secret;
+  assert.ok(!JSON.stringify(write.state.keys).includes('hash'), 'Key hashes never leave the server');
+  assert.ok(!fs.existsSync(path.join(data, 'state.json')) || !fs.readFileSync(path.join(data, 'state.json'), 'utf8').includes(key), 'Keys are stored hashed');
+  const hook = await rpc('createWebhook', { url: `http://127.0.0.1:${listener.address().port}/hook`, events: ['books.created'] });
+  const book = { title: 'Mhudi', isbn: 'x1', pages: 200, released: '1930-01-01' };
+  assert.equal((await api('POST', '/v1/books', { body: book })).status, 401);
+  assert.equal((await api('POST', '/v1/books', { body: book, key: read.secret })).status, 403);
+  assert.equal((await api('POST', '/v1/books', { body: '{', key })).status, 400);
+  const invalid = await api('POST', '/v1/books', { key, body: { title: 'x', pages: 1.5, released: '2027-02-30', extra: 1 } });
+  assert.equal(invalid.status, 422); assert.deepEqual(invalid.body.error.details.map(item => item.field).sort(), ['extra', 'pages', 'released', 'title']);
+  const created = await api('POST', '/v1/books', { key, body: book });
+  assert.equal(created.status, 201); const item = created.headers.get('location'); assert.equal(item, '/v1/books/' + created.body.id);
+  assert.equal((await api('POST', '/v1/books', { key, body: book })).status, 409);
+  assert.equal((await api('PATCH', item, { key, body: { pages: 210 } })).body.title, 'Mhudi');
+  assert.equal((await api('PUT', item, { key, body: { pages: 210 } })).status, 422, 'PUT needs the whole record');
+  await api('POST', '/v1/books', { key, body: { title: 'Another', pages: 90 } });
+  const page = await api('GET', '/v1/books?sort=-pages&limit=1'); assert.equal(page.body.data[0].pages, 210); assert.deepEqual(page.body.meta, { page: 1, limit: 1, total: 2, pages: 2 });
+  assert.equal((await api('GET', '/v1/books?pages=90')).body.data.length, 1); assert.equal((await api('GET', '/v1/books?q=mhu')).body.data.length, 1);
+  assert.equal((await api('GET', '/v1/books?limit=1000')).status, 400); assert.equal((await api('GET', '/v1/books?nope=1')).status, 400);
+  assert.equal((await api('GET', '/v1/constructor')).status, 404); assert.equal((await api('GET', '/v1/%E0%A4%A')).status, 400);
+  for (let i = 0; i < 40 && !received.length; i++) await new Promise(resolve => setTimeout(resolve, 50));
+  assert.equal(received[0].headers['x-lularelay-signature'], 'sha256=' + createHmac('sha256', hook.secret).update(received[0].body).digest('hex'), 'Webhook is signed');
+  assert.equal(JSON.parse(received[0].body).data.title, 'Mhudi');
+  assert.equal((await api('DELETE', item, { key })).status, 204); assert.equal((await api('GET', item, { key })).status, 404);
+  const spec = (await api('GET', '/v1/openapi.json')).body; assert.equal(spec.openapi, '3.1.0'); assert.ok(spec.paths['/books/{id}'].patch.security.length); assert.equal(spec.components.schemas.booksInput.properties.title.minLength, 2);
+  // Schema changes can never invalidate records that already exist.
+  await api('POST', '/v1/books', { key, body: { title: 'Another', pages: 90 } });
+  for (const change of [{ name: 'title', type: 'number' }, { name: 'title', type: 'string', unique: true }]) assert.equal((await rpc('saveResource', { original: 'books', resource: { ...resource, fields: [change] } })).status, 400);
+  await rpc('saveResource', { resource: { ...resource, name: 'temp' } }); const spare = await rpc('createWebhook', { url: 'https://example.com', events: ['temp.created'] });
+  assert.ok(!(await rpc('deleteResource', { name: 'temp' })).state.webhooks.some(item => item.id === spare.id), 'Deleting a resource removes its webhook events');
+  const parallel = await Promise.all(Array.from({ length: 20 }, () => api('POST', '/v1/books', { key, body: { title: 'Race', isbn: 'same' } })));
+  assert.equal(parallel.filter(item => item.status === 201).length, 1, 'Simultaneous duplicates create one record');
+  // Configuration changes take effect immediately.
+  const settings = write.state.settings;
+  await rpc('saveSettings', { ...settings, basePath: '/shop/v2', corsOrigins: ['https://shop.example'], rateLimit: { enabled: true, limit: 3, windowSeconds: 60 } });
+  assert.equal((await api('GET', '/v1/books')).status, 404);
+  const preflight = await fetch(origin + '/shop/v2/books', { method: 'OPTIONS', headers: { Origin: 'https://shop.example' } }); assert.equal(preflight.status, 204); assert.equal(preflight.headers.get('access-control-allow-origin'), 'https://shop.example');
+  assert.equal((await api('GET', '/shop/v2/books', { headers: { Origin: 'https://other.example' } })).headers.get('access-control-allow-origin'), null);
+  await api('GET', '/shop/v2/health'); await api('GET', '/shop/v2/health');
+  const limited = await api('GET', '/shop/v2/health'); assert.equal(limited.status, 429); assert.ok(Number(limited.headers.get('retry-after')) > 0);
+  await rpc('saveResource', { original: 'books', resource: { ...resource, methods: { ...methods, list: { enabled: false } } } });
+  await rpc('saveSettings', { ...settings, rateLimit: { ...settings.rateLimit, enabled: false } });
+  const off = await api('GET', '/v1/books'); assert.equal(off.status, 405); assert.equal(off.headers.get('allow'), 'POST, OPTIONS');
+  await rpc('revokeKey', { id: write.id }); assert.equal((await api('POST', '/v1/books', { key, body: book })).status, 401, 'Revoked key stops working');
+  const before = (await rpc('state')).state;
+  assert.equal((await rpc('importConfig', { config: { format: 1, settings: before.settings, resources: before.resources, data: { books: [{ id: 'a' }] } } })).status, 400);
+  assert.deepEqual((await rpc('state')).state.data, before.data, 'A bad import changes nothing');
+  await rpc('saveSettings', { ...settings, enabled: false }); assert.equal((await api('GET', '/v1/health')).status, 503);
+  assert.equal((await api('POST', '/v1/books', { body: 'x'.repeat(1_100_000) })).status, 413);
+  await stop(); await start();
+  assert.deepEqual((await rpc('state')).state.data, before.data, 'Data survives a restart'); assert.equal((await rpc('state')).state.settings.enabled, false);
+  console.log('✓ LulaRelay over HTTP: keys, scopes, validation, CRUD, filters, webhooks, OpenAPI, CORS, rate limits, import and restart');
+} finally { if (child?.exitCode === null) await stop(); listener.close(); fs.rmSync(data, { recursive: true, force: true }); }

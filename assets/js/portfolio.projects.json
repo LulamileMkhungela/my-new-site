@@ -1,5 +1,73 @@
 [
   {
+    "id": "plainview-college",
+    "client": "Plainview College",
+    "title": "A 2027 redesign, from first visit to admission.",
+    "description": "A 2027 website redesign and admissions dashboard for Plainview College, bringing courses, applications and follow-up into one journey.",
+    "categories": [
+      "website",
+      "product-design"
+    ],
+    "type": "case-study",
+    "external": false,
+    "href": "/project/plainview-college",
+    "image": "/assets/img/portfolio/plainview-college.webp",
+    "imageSrcset": "/assets/img/portfolio/plainview-college-xs.webp 420w, /assets/img/portfolio/plainview-college-sm.webp 720w, /assets/img/portfolio/plainview-college.webp 1200w",
+    "imageAlt": "Plainview College 2027 website and admissions dashboard design concept",
+    "year": "2027",
+    "status": "Coming soon · 2027 website & dashboard",
+    "details": {
+      "role": "Website, dashboard & product design",
+      "context": "Plainview College · Education · Mthatha, Johannesburg and online",
+      "sections": [
+        {
+          "title": "The starting point",
+          "paragraphs": [
+            "Plainview offers IT, business and engineering courses alongside a high school for Grades 8 to 12, with study on campus or online. The current website carries all of this through separate college, high school, course, finance and application pages.",
+            "The 2027 redesign starts with one question: what would you like to study?"
+          ]
+        },
+        {
+          "title": "The website",
+          "paragraphs": [
+            "Lead with course search, then a short list of starting points. Applying and visiting a campus stay in easy reach, and college and high school keep their own clear paths."
+          ]
+        },
+        {
+          "title": "The dashboard",
+          "paragraphs": [
+            "Give admissions staff one working list. Each application shows its course, campus and next step, so missing documents and offers ready to send are easy to spot."
+          ]
+        },
+        {
+          "title": "Where it stands",
+          "paragraphs": [
+            "Coming soon. This is a new project for 2027, and the redesigned website and dashboard are not live yet. The images show the proposed design direction and use sample dashboard data. The link below opens the current website."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Visit the current website",
+          "href": "https://plainviewcollege.co.za/"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/img/portfolio/plainview-college-website.webp",
+          "alt": "Proposed Plainview College homepage with course search, course list and campus visits",
+          "caption": "Website design concept for 2027."
+        },
+        {
+          "src": "/assets/img/portfolio/plainview-college-dashboard.webp",
+          "alt": "Proposed admissions dashboard with application totals, a work list and applications by course",
+          "caption": "Admissions dashboard design concept. All figures and applicants are sample data."
+        }
+      ]
+    },
+    "tag": "Coming soon"
+  },
+  {
     "id": "nerdma",
     "client": "Nerdma",
     "title": "One ecosystem. A clearer story.",
@@ -441,7 +509,7 @@
     "id": "forma",
     "client": "Forma Design System Plugin",
     "title": "One design language, across the stack.",
-    "description": "A work-in-progress design-to-code system connecting Figma, typed tokens, React, Angular and Storybook.",
+    "description": "A published Figma plugin that builds native variables, text styles and component sets from the same design tokens used in React and Angular.",
     "categories": [
       "built-tools"
     ],
@@ -449,7 +517,7 @@
     "external": false,
     "href": "/project/forma",
     "image": "/assets/img/portfolio/forma.webp",
-    "status": "Figma plugin · Work in progress",
+    "status": "Published on Figma Community",
     "details": {
       "role": "Design-system product work",
       "context": "Forma · Design systems & tooling",
@@ -457,7 +525,7 @@
         {
           "title": "The challenge",
           "paragraphs": [
-            "Keep design decisions consistent between a Figma workflow, typed design tokens and framework-specific components — without pretending the design system is complete or adoption-validated."
+            "Keep design decisions consistent between a Figma workflow, typed design tokens and framework-specific components."
           ]
         },
         {
@@ -473,9 +541,10 @@
           ]
         },
         {
-          "title": "Current boundaries",
+          "title": "What you can use today",
           "paragraphs": [
-            "The plugin is published on Figma Community and linked below. The workflow and Review Lab illustrations are diagrams rather than captured product screens. Wider interaction coverage, native-library sharing and production adoption remain work in progress."
+            "Forma is published on Figma Community. Run it in an empty file or a duplicate to generate variables with their aliases, Light and Dark values, text styles, 16 component sets and composed patterns. Edited variables can be exported as token JSON for review in code.",
+            "The plugin runs without external network access or a separate sign-in. Prototype wiring and sharing between files stay manual, and it does not turn arbitrary frames into code."
           ]
         }
       ],
@@ -510,6 +579,84 @@
         "href": "https://www.figma.com/community/plugin/1690885096816846170/forma-design-system",
         "label": "Open in Figma"
       }
+    }
+  },
+  {
+    "id": "lularelay",
+    "client": "LulaRelay",
+    "title": "Build an API you can configure, protect and test.",
+    "description": "An API workspace for designing resources, setting access rules, issuing keys and sending live requests, with a server that runs the same setup over HTTP.",
+    "categories": [
+      "built-tools"
+    ],
+    "type": "case-study",
+    "external": false,
+    "href": "/project/lularelay",
+    "image": "/assets/img/portfolio/lularelay.webp",
+    "imageSrcset": "/assets/img/portfolio/lularelay-xs.webp 420w, /assets/img/portfolio/lularelay-sm.webp 720w, /assets/img/portfolio/lularelay.webp 1440w",
+    "imageAlt": "LulaRelay cover: build an API, set the rules, test it live",
+    "year": "2026",
+    "status": "Designed & built by Lulamile Mkhungela",
+    "categoryActions": {
+      "built-tools": {
+        "type": "external",
+        "href": "/apps/lularelay/",
+        "label": "Open LulaRelay"
+      }
+    },
+    "details": {
+      "role": "Designed & built by Lulamile Mkhungela",
+      "context": "LulaRelay · API design, configuration and testing",
+      "sections": [
+        {
+          "title": "What it does",
+          "paragraphs": [
+            "Name a resource, choose its fields and LulaRelay gives you working endpoints to list, read, create, replace, update and delete records. Validation, paging, sorting, search and an OpenAPI file come with it."
+          ]
+        },
+        {
+          "title": "What you can configure",
+          "paragraphs": [
+            "Turn each endpoint on or off and choose whether it is public or needs a key. Issue read or write keys, limit how often callers can make requests, choose which websites may connect, add signed webhooks and set the base path, page sizes and test delay."
+          ]
+        },
+        {
+          "title": "How it works end to end",
+          "paragraphs": [
+            "The browser version runs the real API engine inside the page and keeps its data on your device. The end-to-end check issues a key, then creates, reads, updates, lists and deletes a record, and confirms that bad requests are refused.",
+            "To let other apps call the API, run the included Node server. It uses the same engine and dashboard over HTTP, saves its data and delivers webhooks."
+          ]
+        },
+        {
+          "title": "Current limits",
+          "paragraphs": [
+            "The browser version cannot be called from outside the page and records webhooks without sending them. The server keeps data in one file and runs as a single copy, which suits prototypes and small internal tools rather than high-traffic services."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "Open LulaRelay",
+          "href": "/apps/lularelay/"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "/assets/img/portfolio/lularelay-overview.webp",
+          "alt": "LulaRelay overview with a completed end-to-end check and the list of endpoints",
+          "caption": "The end-to-end check, run against the live engine."
+        },
+        {
+          "src": "/assets/img/portfolio/lularelay-resource.webp",
+          "alt": "LulaRelay resource settings with typed fields and endpoint access rules",
+          "caption": "Fields, validation and access rules for one resource."
+        },
+        {
+          "src": "/assets/img/portfolio/lularelay-console.webp",
+          "alt": "LulaRelay console showing a created record with a 201 response",
+          "caption": "A live request and response in the console."
+        }
+      ]
     }
   },
   {
@@ -722,12 +869,14 @@
     "type": "external",
     "external": true,
     "href": "https://selar.com/m/le-loux",
-    "image": "/assets/img/portfolio/prompt-spin-the-wheel-portfolio.svg",
+    "image": "/assets/img/portfolio/prompt-spin-the-wheel-portfolio.webp",
     "status": "Premium",
     "format": "Premium prompt",
     "actionLabel": "Explore premium resource",
     "promptTier": "premium",
-    "imageRemote": "https://usdgvwhhpqriqenjanpe.supabase.co/storage/v1/object/public/covers/1791725141901-5bard8.jpg"
+    "imageRemote": "https://usdgvwhhpqriqenjanpe.supabase.co/storage/v1/object/public/covers/1791725141901-5bard8.jpg",
+    "imageSrcset": "/assets/img/portfolio/prompt-spin-the-wheel-portfolio-xs.webp 420w, /assets/img/portfolio/prompt-spin-the-wheel-portfolio-sm.webp 720w, /assets/img/portfolio/prompt-spin-the-wheel-portfolio.webp 1200w",
+    "imageAlt": "Preview illustration: a portfolio homepage with a six-part project wheel"
   },
   {
     "id": "prompt-id-card-portfolio",
@@ -758,12 +907,14 @@
     "type": "external",
     "external": true,
     "href": "https://selar.com/m/le-loux",
-    "image": "/assets/img/portfolio/prompt-halfman-design-app-home-screen-flow.svg",
+    "image": "/assets/img/portfolio/prompt-halfman-design-app-home-screen-flow.webp",
     "status": "Premium",
     "format": "Premium prompt",
     "actionLabel": "Explore premium resource",
     "promptTier": "premium",
-    "imageRemote": "https://usdgvwhhpqriqenjanpe.supabase.co/storage/v1/object/public/covers/1791377545104-2v3ve2.jpg"
+    "imageRemote": "https://usdgvwhhpqriqenjanpe.supabase.co/storage/v1/object/public/covers/1791377545104-2v3ve2.jpg",
+    "imageSrcset": "/assets/img/portfolio/prompt-halfman-design-app-home-screen-flow-xs.webp 420w, /assets/img/portfolio/prompt-halfman-design-app-home-screen-flow-sm.webp 720w, /assets/img/portfolio/prompt-halfman-design-app-home-screen-flow.webp 1200w",
+    "imageAlt": "Preview illustration: four design app screens for home, templates, editing and export"
   },
   {
     "id": "prompt-fitness-app-flow",
@@ -776,12 +927,14 @@
     "type": "external",
     "external": true,
     "href": "https://selar.com/m/le-loux",
-    "image": "/assets/img/portfolio/prompt-fitness-app-flow.svg",
+    "image": "/assets/img/portfolio/prompt-fitness-app-flow.webp",
     "status": "Premium",
     "format": "Premium prompt",
     "actionLabel": "Explore premium resource",
     "promptTier": "premium",
-    "imageRemote": "https://usdgvwhhpqriqenjanpe.supabase.co/storage/v1/object/public/covers/1791211375420-spaou9.jpg"
+    "imageRemote": "https://usdgvwhhpqriqenjanpe.supabase.co/storage/v1/object/public/covers/1791211375420-spaou9.jpg",
+    "imageSrcset": "/assets/img/portfolio/prompt-fitness-app-flow-xs.webp 420w, /assets/img/portfolio/prompt-fitness-app-flow-sm.webp 720w, /assets/img/portfolio/prompt-fitness-app-flow.webp 1200w",
+    "imageAlt": "Preview illustration: four fitness app screens for today, workouts, exercise and weekly progress"
   },
   {
     "id": "prompt-finance-app-flow-figma-file",

@@ -73,6 +73,7 @@ for (const project of projects) {
   }
   if (project.details&&!exists(project.href+'/index.html')) {console.log('Missing project route: '+project.href);failures++;}
   for (const href of [project.type==='external'?project.href:null,...Object.values(project.categoryActions||{}).map(action=>action.href),...(project.details?.links||[]).map(link=>link.href)].filter(Boolean)) {
+    if(href.startsWith('/')){if(!exists(href)){console.log('Missing project page: '+href);failures++;}continue;}
     try {if(!['https:','mailto:'].includes(new URL(href).protocol))throw new Error('Not HTTPS');}catch {console.log('Invalid external project link: '+href);failures++;}
   }
 }

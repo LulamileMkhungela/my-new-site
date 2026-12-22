@@ -70,7 +70,16 @@ function LocalPortfolioCard({project,index,total,category='all'}) {
   const h=g.createElement,freePrompt=project.promptTier==='free',location=Qt();
   const [copyStatus,setCopyStatus]=LocalUseCopyStatus();
   const previewRef=g.useRef(null);
-  const previewImage=project.previewImage||project.imageRemote||project.image;
+  // Always start with the bundled preview. A remote cover replaces it only once it has loaded.
+  const [remoteReady,setRemoteReady]=g.useState(false);
+  g.useEffect(()=>{
+    if(!project.imageRemote)return;
+    const remote=new Image();
+    remote.onload=()=>setRemoteReady(true);
+    remote.src=project.imageRemote;
+    return()=>{remote.onload=null;};
+  },[project.imageRemote]);
+  const previewImage=project.previewImage||(remoteReady?project.imageRemote:project.image);
   // Render full-page captures at their natural aspect ratio, never stretched.
   const measurePreview=()=>{
     const frame=previewRef.current,img=frame?.querySelector('img');
@@ -107,7 +116,7 @@ function LocalPortfolioCard({project,index,total,category='all'}) {
       h('div',{className:'pf-art-fallback','aria-hidden':true},h('span',{className:'pf-art-word'},project.client)),
       project.promptTier&&h('span',{className:project.promptTier==='free'?'pf-tier-tag pf-tier-free':'pf-tier-tag pf-tier-premium'},project.promptTier==='free'?'Free':'Premium'),
       cardTag&&h('span',{className:'pf-tier-tag pf-card-tag'},cardTag),
-      project.image&&h('img',{src:previewImage,srcSet:previewImage===project.image?project.imageSrcset:undefined,sizes:project.imageSrcset?'240px':undefined,onLoad:measurePreview,alt:project.imageAlt||project.client+' project preview',loading:'eager',decoding:'async',className:project.imageFit==='contain'?'pf-image-contain':undefined,onError:event=>{if(project.imageRemote&&!event.currentTarget.dataset.localFallback){event.currentTarget.dataset.localFallback='true';event.currentTarget.src=project.image;}else event.currentTarget.style.display='none';}})),
+      project.image&&h('img',{src:previewImage,srcSet:previewImage===project.image?project.imageSrcset:undefined,sizes:project.imageSrcset?'240px':undefined,onLoad:measurePreview,alt:project.imageAlt||project.client+' project preview',loading:'eager',decoding:'async',className:project.imageFit==='contain'?'pf-image-contain':undefined,onError:event=>{event.currentTarget.style.display='none';}})),
     h('div',{className:'pf-card-info'},h('h3',{className:'pf-compact-name'},project.client),
       h('p',{className:'sr-only',id:descriptionId},project.description),
       cardDescription&&h('p',{className:'pf-history-description'},cardDescription),
