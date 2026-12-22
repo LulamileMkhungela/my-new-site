@@ -10,7 +10,7 @@ LulaZel Digital Studio (also written LulaZel, Lulazel, Lula Zel, LulaZel Studio,
 - Location: Johannesburg, Gauteng, South Africa — serves all of South Africa and remote clients
 - Strategist | Product Developer: Lulamile Mkhungela
 - Building since: 2019
-- Projects shipped or in progress: 30
+- Projects shipped or in progress: 32
 - Website: https://www.lulazel.co.za/
 - Email: mkhungela.l@gmail.com
 - Phone / WhatsApp: +27837195064
@@ -83,11 +83,13 @@ Prices exclude third-party costs such as hosting plans, domains, payment fees an
 
 ## Selected work
 
+- [Plainview College](https://www.lulazel.co.za/project/plainview-college/): A 2027 website redesign and admissions dashboard for Plainview College, bringing courses, applications and follow-up into one journey.
 - [Nerdma](https://www.lulazel.co.za/project/nerdma/): Website redesign and product dashboards that connect Nerdma’s governance, risk and sustainability offer.
 - [FoodieZone](https://www.lulazel.co.za/project/foodiezone/): Gave customers self-service ordering and one-tap reordering, with menu changes managed from the owner's phone.
 - [LulaFind](https://www.lulazel.co.za/project/lulafind/): Missing-person posters, sightings, danger alerts, surname communities, stories and private chat in one installable app.
 - [LuniaNetwork](https://www.lulazel.co.za/project/lunianetwork/): A personal app I built in 2019 for finding loved ones or items and connecting with people. Removed from Google Play in 2024 after updates stopped.
-- [Forma Design System Plugin](https://www.lulazel.co.za/project/forma/): A work-in-progress design-to-code system connecting Figma, typed tokens, React, Angular and Storybook.
+- [Forma Design System Plugin](https://www.lulazel.co.za/project/forma/): A published Figma plugin that builds native variables, text styles and component sets from the same design tokens used in React and Angular.
+- [LulaRelay](https://www.lulazel.co.za/project/lularelay/): An API workspace for designing resources, setting access rules, issuing keys and sending live requests, with a server that runs the same setup over HTTP.
 - [ProdOps](https://www.lulazel.co.za/project/prodops/): A role-based product workspace connecting business, design, development, quality and delivery. The live demo is a work in progress — contact me for the full app.
 - [Sesyme](https://www.lulazel.co.za/project/sesyme/): A co-learning app for university students that I designed and built at Open Sesyme in 2019 — study groups, shared study material, question-and-answer learning and digital reading.
 - [Service Provider App](https://www.lulazel.co.za/project/prompt-service-provider-app/): Service Provider App: a free UI design prompt from my design library. Copy it here and adapt it to your own brief.
